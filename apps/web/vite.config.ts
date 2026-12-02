@@ -47,15 +47,15 @@ function coquilleCssNonBloquante() {
 }
 
 /**
- * LE NUMÉRO DE VERSION AFFICHÉ EN HAUT À GAUCHE (demande d'Alix, 2026-09-10).
+ * LE NUMÉRO DE VERSION AFFICHÉ EN HAUT À GAUCHE.
  *
  * Il existe parce qu'un correctif déployé et un correctif VU sont deux choses différentes : une PWA garde son
  * service worker, ses caches et parfois son ancien bundle, et on peut passer une heure à débattre d'un bug déjà
  * corrigé sur une page qui n'a pas bougé. Le numéro tranche la question en une seconde.
  *
- * Il vient d'un argument de build, pas de `git` : `.git` est HORS du contexte Docker (Dockerfile.dockerignore),
+ * Il vient d'un argument de build, pas de `git` : `.git` est HORS du contexte Docker (.dockerignore),
  * donc appeler git ici marcherait au poste de travail et rendrait « dev » en production — le seul endroit où le
- * numéro sert. `deploy.sh` lit VERSION et le passe en `--build-arg` ; Vite lit le même fichier hors Docker.
+ * numéro sert. Le script de déploiement (hors de ce dépôt) lit VERSION et le passe en `FLIBUSTE_VERSION` ; Vite lit le même fichier hors Docker.
  */
 const VERSION = process.env.FLIBUSTE_VERSION ?? readFileSync(new URL('../../VERSION', import.meta.url), 'utf8').trim();
 const SITE_URL = process.env.VITE_SITE_URL ?? 'http://localhost:5173';
