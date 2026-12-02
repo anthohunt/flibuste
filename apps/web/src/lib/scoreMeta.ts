@@ -119,7 +119,7 @@ export function lostBonusTotal(score: RoundScore, history: readonly TrickRecord[
 export function bonusGlyphs(score: RoundScore, history: readonly TrickRecord[]): BonusGlyph[] {
   const out: BonusGlyph[] = [];
   // La condition porte sur le PARI TENU, pas sur « le bonus n'est pas nul ». C'est ce qui manquait, et c'est
-  // le défaut qu'Alix a signalé sous le nom « les points bonus ne sont pas comptés ».
+  // le défaut signalé sous le nom « les points bonus ne sont pas comptés ».
   //
   // Les 7 de l'extension coûtent 5 points chacun (règle standard, `extension-en.txt` : « Capturing an
   // expansion 7 or 8 grants either a +5 (8's) or a -5 (7's), but only if the player makes their bid »). Un

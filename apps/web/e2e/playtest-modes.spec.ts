@@ -36,7 +36,7 @@ async function screenshot(page: Page, name: string) {
 
 test('cartes individuelles : exemplaires, bonus, recharge et règles à deux en solo', async ({ browser }) => {
   const server = await startTestServer();
-  const player = await newPlayer(browser, server.base, 'Alix Cartes', {
+  const player = await newPlayer(browser, server.base, 'Ambre Cartes', {
     viewport: { width: 354, height: 652 }, testFlag: { seed: 'individual-cards', botDelay: [10, 30] },
   });
   const page = player.page;
@@ -124,7 +124,7 @@ test('cartes individuelles en ligne : choix transmis, invité en lecture seule e
 
 test('modes nommés : créer, recharger, appliquer, mettre à jour, supprimer et réutiliser en ligne', async ({ browser }) => {
   const server = await startTestServer();
-  const player = await newPlayer(browser, server.base, 'Alix Modes', { viewport: { width: 354, height: 652 } });
+  const player = await newPlayer(browser, server.base, 'Ambre Modes', { viewport: { width: 354, height: 652 } });
   const page = player.page;
   const savedKey = 'flibuste:saved-modes:v1';
   const readModes = () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)!).modes, savedKey);

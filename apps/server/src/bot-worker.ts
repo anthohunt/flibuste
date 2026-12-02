@@ -12,10 +12,10 @@ import { decideFor, type BotOptions } from './bot';
 
 // Réseau entraîné (tête `lieu` = croyance sur les cartes cachées) chargé UNE fois par worker. Il équipe
 // le niveau le plus fort (Impitoyable, force ≥ 10) en mode `recherche` : il guide la recherche
-// Monte-Carlo au lieu de la remplacer. Absent = comportement d'avant (aucun réseau). Chemin : SK_NET_PATH.
+// Monte-Carlo au lieu de la remplacer. Absent = comportement d'avant (aucun réseau). Chemin : FLIBUSTE_NET_PATH.
 let NET: Network | null = null;
 try {
-  const p = process.env.SK_NET_PATH || '/app/reseau.bin';
+  const p = process.env.FLIBUSTE_NET_PATH || '/app/reseau.bin';
   const buf = fs.readFileSync(p);
   NET = loadNetwork(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
   console.warn(`[bot-worker] réseau chargé (${buf.length} o) depuis ${p}`);

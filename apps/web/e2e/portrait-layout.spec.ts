@@ -16,7 +16,7 @@ async function screenshot(page: Page, name: string) {
   await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: true });
 }
 
-/** Dix cartes par joueur, sept déjà posées : même charge que la photo signalée par Alix. */
+/** Dix cartes par joueur, sept déjà posées : même charge que la photo signalée en test. */
 async function fullTable(page: Page, phase: 'bidding' | 'playing' = 'playing') {
   const players = ['me', ...Array.from({ length: 7 }, (_, i) => `bot:${i + 1}`)];
   const rules = { ...DEFAULT_RULES, expansion: { ...EXPANSION_ALL }, pirateAbilities: false, rounds: 10, deals: Array(10).fill(10) };
@@ -112,7 +112,7 @@ for (const [width, height] of [[390, 716], [360, 640]] as const) {
   test.describe(`${width} × ${height}`, () => {
     test.use({ viewport: { width, height }, isMobile: true, hasTouch: true });
     test('huit joueurs, dix cartes : proportions, outils et confirmation réelle', async ({ browser }) => {
-      const player = await newPlayer(browser, server.base, 'Alix le joyeux', { testFlag: true });
+      const player = await newPlayer(browser, server.base, 'Ambre le joyeux', { testFlag: true });
       const p = player.page;
       try {
         await fullTable(p);
@@ -180,7 +180,7 @@ for (const [width, height] of [[390, 716], [360, 640]] as const) {
 test.describe('salon réel et rotation', () => {
   test.use({ viewport: { width: 390, height: 716 }, isMobile: true, hasTouch: true });
   test('un lancement à huit joueurs distribue dix cartes et accepte le pari', async ({ browser }) => {
-    const player = await newPlayer(browser, server.base, 'Alix le joyeux', { testFlag: { seed: 'portrait-20260915', botDelay: [60, 90] } });
+    const player = await newPlayer(browser, server.base, 'Ambre le joyeux', { testFlag: { seed: 'portrait-20260915', botDelay: [60, 90] } });
     const p = player.page;
     try {
       await p.getByTestId('solo').click();
@@ -233,7 +233,7 @@ test.describe('repli accessible et ordinateur', () => {
   test.describe('laptop', () => {
     test.use({ viewport: { width: 1440, height: 900 }, isMobile: false, hasTouch: false });
     test('la table ordinateur conserve ses commandes et une sélection jouable', async ({ browser }) => {
-      const player = await newPlayer(browser, server.base, 'Alix le joyeux', { testFlag: true });
+      const player = await newPlayer(browser, server.base, 'Ambre le joyeux', { testFlag: true });
       const p = player.page;
       try {
         await fullTable(p);

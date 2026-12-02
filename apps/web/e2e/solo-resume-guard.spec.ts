@@ -15,7 +15,7 @@ test.afterAll(async () => {
 });
 
 test('Reprendre / Recommencer depuis l’accueil et depuis la salle solo', async ({ browser }) => {
-  const me = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const me = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(me);
   const page = me.page;
 

@@ -5,12 +5,12 @@ import { Db } from '../src/db';
 describe('Db', () => {
   it('stores players, rooms, seats, games, actions and push subscriptions', () => {
     const db = new Db(':memory:');
-    db.upsertPlayer({ id: 'p1', token: 't1', name: 'Alix' });
-    expect(db.getPlayer('p1')).toEqual({ id: 'p1', token: 't1', name: 'Alix' });
+    db.upsertPlayer({ id: 'p1', token: 't1', name: 'Ambre' });
+    expect(db.getPlayer('p1')).toEqual({ id: 'p1', token: 't1', name: 'Ambre' });
     expect(db.getPlayer('nope')).toBeUndefined();
 
     db.saveRoom({ code: 'ABCD', hostId: 'p1', rules: DEFAULT_RULES, timerMode: 'none', status: 'lobby', gameId: null, created: 1, updated: 1 }, [
-      { code: 'ABCD', idx: 0, playerId: 'p1', botLevel: null, name: 'Alix', auto: false, hasLeft: false },
+      { code: 'ABCD', idx: 0, playerId: 'p1', botLevel: null, name: 'Ambre', auto: false, hasLeft: false },
       { code: 'ABCD', idx: 1, playerId: null, botLevel: 'easy', name: 'Barbe-Noire', auto: false, hasLeft: false },
     ]);
     expect(db.getRoom('ABCD')?.rules).toEqual(DEFAULT_RULES);
@@ -29,7 +29,7 @@ describe('Db', () => {
 
     // saveRoom replaces the seats atomically
     db.saveRoom({ code: 'ABCD', hostId: 'p1', rules: DEFAULT_RULES, timerMode: 'none', status: 'playing', gameId: 'g1', created: 1, updated: 2 }, [
-      { code: 'ABCD', idx: 0, playerId: 'p1', botLevel: null, name: 'Alix', auto: false, hasLeft: false },
+      { code: 'ABCD', idx: 0, playerId: 'p1', botLevel: null, name: 'Ambre', auto: false, hasLeft: false },
     ]);
     expect(db.getSeats('ABCD')).toHaveLength(1);
     expect(db.getRoom('ABCD')?.status).toBe('playing');

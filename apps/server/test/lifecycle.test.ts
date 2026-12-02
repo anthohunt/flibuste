@@ -58,7 +58,7 @@ const isRoundEnd = (m: ServerMsg): m is ViewMsg => m.type === 'view' && m.view.p
 describe('room life cycle (B2)', () => {
   it('lobby: the last socket closed (no leaveRoom) frees the seat after the grace and deletes the empty room, in memory and in DB', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const code = await table(srv, a, [b]);
     // Camille's tab dies
@@ -70,7 +70,7 @@ describe('room life cycle (B2)', () => {
     const freed = await a.waitFor((m) => m.type === 'room' && m.room.seats.length === 1, 3000);
     expect(freed.type).toBe('room');
     expect(srv.hub.db.getSeats(code)).toHaveLength(1);
-    // Alix's tab dies too: the room disappears
+    // Ambre's tab dies too: the room disappears
     a.terminate();
     await sleep(srv.cfg.graceMs + 200);
     expect(srv.hub.rooms.has(code)).toBe(false);
@@ -106,7 +106,7 @@ describe('room life cycle (B2)', () => {
 
   it('a finished room is evicted from memory after OVER_TTL (the DB row stays for the purge)', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 1 }, timerMode: 'none' });
     const { room } = await a.waitType('room');
     a.send({ type: 'addBot', level: 'easy' });
@@ -136,7 +136,7 @@ describe('room life cycle (B2)', () => {
   it('recovery: a lobby is restored however long it has been silent; a deserted one dies on its own after the grace', async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir);
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     a.send({ type: 'createRoom', rules: DEFAULT_RULES, timerMode: 'none' });
     const silencieux = (await a.waitType('room')).room.code;
     const b = await client(srv1.port, 'Camille');
@@ -155,7 +155,7 @@ describe('room life cycle (B2)', () => {
     // Les deux sont là, et le code affiché sur les téléphones marche encore.
     expect(srv2.hub.rooms.has(silencieux)).toBe(true);
     expect(srv2.hub.rooms.has(live)).toBe(true);
-    const revenu = await client(srv2.port, 'Alix', a.id);
+    const revenu = await client(srv2.port, 'Ambre', a.id);
     revenu.send({ type: 'resume', code: silencieux });
     expect((await revenu.waitType('room')).room.code).toBe(silencieux);
     await revenu.close();
@@ -167,14 +167,14 @@ describe('room life cycle (B2)', () => {
 
   it('a game whose humans are all offline for ABANDON_MS ends (status over)', async () => {
     const srv = await server(tmpDataDir(), { abandonMs: 300 });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 5 }, timerMode: 'none' });
     const { room } = await a.waitType('room');
     a.send({ type: 'addBot', level: 'easy' });
     await a.waitFor((m) => m.type === 'room' && m.room.seats.length === 2);
     a.send({ type: 'start' });
     await a.waitType('view');
-    a.terminate(); // the game waits for Alix's bid forever…
+    a.terminate(); // the game waits for Ambre's bid forever…
     await sleep(600);
     expect(srv.hub.rooms.get(room.code)?.status).toBe('over');
     expect(srv.hub.db.getRoom(room.code)?.status).toBe('over');
@@ -184,7 +184,7 @@ describe('room life cycle (B2)', () => {
 describe('host handover (B5)', () => {
   it('lobby: the host closes the tab → after the grace the first connected human is host and can start', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const code = await table(srv, a, [b]);
     b.send({ type: 'addBot', level: 'easy' });
@@ -192,7 +192,7 @@ describe('host handover (B5)', () => {
     a.terminate();
     const handed = await b.waitFor((m) => m.type === 'room' && m.room.host === b.id.playerId, 3000);
     if (handed.type !== 'room') throw new Error('unreachable');
-    expect(handed.room.seats.map((s) => s.playerId)).toEqual([b.id.playerId]); // Alix's seat was freed
+    expect(handed.room.seats.map((s) => s.playerId)).toEqual([b.id.playerId]); // Ambre's seat was freed
     b.send({ type: 'addBot', level: 'easy' });
     await b.waitFor((m) => m.type === 'room' && m.room.seats.length === 2);
     b.send({ type: 'start' });
@@ -203,7 +203,7 @@ describe('host handover (B5)', () => {
 
   it('game: the host vanishes → host reassigned after the grace, seat kept; the host coming back is a regular player', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const code = await table(srv, a, [b]);
     a.send({ type: 'start' });
@@ -213,7 +213,7 @@ describe('host handover (B5)', () => {
     if (handed.type !== 'room') throw new Error('unreachable');
     expect(handed.room.seats).toHaveLength(2);
     expect(handed.room.seats[0]!.connected).toBe(false);
-    // Alix comes back: still seated, no longer host
+    // Ambre comes back: still seated, no longer host
     const a2 = await new Client(srv.port, a.id).connect();
     clients.push(a2);
     await a2.hello();
@@ -224,7 +224,7 @@ describe('host handover (B5)', () => {
 
   it('an early grace callback waits for the remaining time, then hands over through the real sockets (#41)', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const code = await table(srv, a, [b]);
     const views = Promise.all([a.waitType('view'), b.waitType('view')]);
@@ -254,7 +254,7 @@ describe('host handover (B5)', () => {
 describe('replaceSeat (B6)', () => {
   it('after REPLACE_AFTER_MS offline, the host hands the seat to a bot; the human coming back takes it back', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const code = await table(srv, a, [b], 'none', 3);
     a.send({ type: 'start' });
@@ -279,7 +279,7 @@ describe('replaceSeat (B6)', () => {
     if (replaced.type !== 'room') throw new Error('unreachable');
     expect(replaced.room.seats[1]!.playerId).toBe(b.id.playerId); // same engine id
     expect(replaced.room.seats[1]!.name).toBe('Camille');
-    // the bot bids for Camille; Alix bids too → the trick starts
+    // the bot bids for Camille; Ambre bids too → the trick starts
     const auto = await a.waitFor((m) => m.type === 'view' && m.autoSeats.includes(b.id.playerId), 3000, true);
     expect(auto.type).toBe('view');
     const bidding = a.lastView!;
@@ -305,7 +305,7 @@ describe('replaceSeat (B6)', () => {
 describe('restartRoom (B7)', () => {
   it('host on a finished room: same code, same seats (humans and bots), lobby again; those who left are not re-invited', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const c = await client(srv.port, 'Yaël');
     const code = await table(srv, a, [b, c], 'none', 1);
@@ -335,7 +335,7 @@ describe('restartRoom (B7)', () => {
     expect(ra.room.code).toBe(code);
     expect(ra.room.host).toBe(a.id.playerId);
     expect(ra.room.rules.rounds).toBe(1);
-    expect(ra.room.seats.map((s) => s.name)).toEqual(['Alix', 'Camille', expect.any(String)]);
+    expect(ra.room.seats.map((s) => s.name)).toEqual(['Ambre', 'Camille', expect.any(String)]);
     expect(ra.room.seats[2]!.botLevel).toBe('easy');
     expect(ra.room.ready).toEqual([]);
     expect(rb.room).toEqual(ra.room);
@@ -355,7 +355,7 @@ describe('restartRoom (B7)', () => {
 describe('ready at the end of a round (B8)', () => {
   it("the next round starts when every connected human is ready; a client's nextRound counts as ready", async () => {
     const srv = await server(tmpDataDir(), { nextRoundAutoMs: 60_000 });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const code = await table(srv, a, [b], 'none', 2);
     a.autoplay = (v) => (v.view.phase === 'roundEnd' ? null : randomLegal(v));
@@ -364,7 +364,7 @@ describe('ready at the end of a round (B8)', () => {
     const [ea, eb] = await Promise.all([a.waitFor(isRoundEnd, 15_000), b.waitFor(isRoundEnd, 15_000)]);
     expect(ea.deadline).toBeGreaterThan(Date.now() + 30_000); // the auto next round, far away
     expect(eb.view.round).toBe(1);
-    // Alix ready: Camille sees 1/2 and stays on the scores
+    // Ambre ready: Camille sees 1/2 and stays on the scores
     a.send({ type: 'ready' });
     const one = await b.waitFor((m) => m.type === 'room' && m.room.ready.length === 1);
     if (one.type !== 'room') throw new Error('unreachable');
@@ -385,7 +385,7 @@ describe('ready at the end of a round (B8)', () => {
 
   it('the next round also starts at nextRoundAutoMs, and a disconnected human is not waited for', async () => {
     const srv = await server(tmpDataDir(), { nextRoundAutoMs: 300 });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     await table(srv, a, [b], 'none', 2);
     a.autoplay = (v) => (v.view.phase === 'roundEnd' ? null : randomLegal(v));
@@ -395,7 +395,7 @@ describe('ready at the end of a round (B8)', () => {
     const t0 = Date.now();
     await a.waitFor((m) => m.type === 'view' && m.view.round === 2, 5000);
     expect(Date.now() - t0).toBeLessThan(1500);
-    // round 2: Camille vanishes on the score screen; Alix alone ready → round 3? no: rounds = 2 → gameOver
+    // round 2: Camille vanishes on the score screen; Ambre alone ready → round 3? no: rounds = 2 → gameOver
     await Promise.all([a.waitFor(isRoundEnd, 15_000), b.waitFor(isRoundEnd, 15_000)]);
     b.terminate();
     await a.waitFor((m) => m.type === 'room' && !m.room.seats[1]!.connected);
@@ -407,15 +407,15 @@ describe('ready at the end of a round (B8)', () => {
 describe('leaving auto mode (B9)', () => {
   it('a bid (not only a card) takes the seat back, so does resume; the other players see the badge go', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     await table(srv, a, [b], '30s', 3); // 200 ms in tests
     b.autoplay = randomLegal;
     a.send({ type: 'start' });
-    // Alix lets the bidding timer expire → auto
+    // Ambre lets the bidding timer expire → auto
     const auto = await b.waitFor((m) => m.type === 'view' && m.autoSeats.includes(a.id.playerId), 5000);
     expect(auto.type).toBe('view');
-    // round 2 bidding: Alix bids himself
+    // round 2 bidding: Ambre bids himself
     const r2 = await a.waitFor((m) => m.type === 'view' && m.view.round === 2 && m.view.phase === 'bidding' && m.view.legal.length > 0, 15_000);
     if (r2.type !== 'view') throw new Error('unreachable');
     expect(r2.autoSeats).toContain(a.id.playerId);
@@ -477,7 +477,7 @@ describe('persistence and purge (B4, B15)', () => {
   it('autoSeats survive a restart (recovery)', async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir);
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     const b = await client(srv1.port, 'Camille');
     const code = await table(srv1, a, [b], 'none', 5);
     a.send({ type: 'start' });
@@ -502,7 +502,7 @@ describe('hard bots in a worker thread', () => {
     // warm the pool (dev/test only: the worker bundle is built synchronously the first time)
     const warm = newGame(['x', 'y', 'z'], { ...DEFAULT_RULES, rounds: 1 }, 'warm');
     await hardPool().choose(viewFor(warm, 'x'), BOT_PRESETS.hard, { seed: 'w', timeBudgetMs: 50 }, 5000);
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 3 }, timerMode: 'none' });
     await a.waitType('room');
     a.send({ type: 'addBot', level: 'hard' });
@@ -527,7 +527,7 @@ describe('hard bots in a worker thread', () => {
 
   it('without the worker (HARD_WORKER=0) the game still finishes', async () => {
     const srv = await server(tmpDataDir(), { hardWorker: false });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 1 }, timerMode: 'none' });
     await a.waitType('room');
     a.send({ type: 'addBot', level: 'hard' });

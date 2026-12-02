@@ -29,7 +29,7 @@ import type { BotProfile } from './protocol';
 import type { BotOptions } from './bot';
 
 /** Ce qu on accepte de faire attendre au DERNIER de la file avant de rogner le budget de chacun.
- *  Passe de 400 a 1000 ms le 14/09 : Alix a tranche qu une seconde d attente est acceptable pour
+ *  Passé de 400 à 1000 ms le 14/09 : une seconde d'attente a été jugée acceptable pour
  *  un bot, et 400 ms etait une valeur choisie sans mesure. Chaque bot reflechit donc 2,5x plus
  *  longtemps quand la table est seule ; a 20 tables, le dernier de la file attend 1 s au lieu de 0,4. */
 const QUEUE_TARGET_MS = 1000;

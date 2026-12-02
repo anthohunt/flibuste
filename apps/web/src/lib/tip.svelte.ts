@@ -39,7 +39,7 @@ export interface TipParams {
 /**
  * Une bulle ouverte au tap RESTE ouverte. Elle se referme au tap suivant — sur le même élément ou
  * sur un autre — ou quand on touche ailleurs. Elle disparaissait auparavant toute seule au bout de
- * trois secondes : le temps de lire le nom de la carte, la règle s'était évanouie (rapport #15).
+ * trois secondes : le temps de lire le nom de la carte, la règle s'était évanouie (retour de test).
  */
 let tapOuvertePour: HTMLElement | null = null;
 

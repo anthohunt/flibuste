@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { alert, announce, live, narrateTrick, narrateView, resetLive } from '../lib/live.svelte';
 import type { PlayerView, TrickRecord } from '../lib/types';
 
-const names: Record<string, string> = { me: 'Alix', p1: 'Anne', p2: 'Barbe-Noire' };
+const names: Record<string, string> = { me: 'Ambre', p1: 'Anne', p2: 'Barbe-Noire' };
 const nameOf = (id: string) => names[id] ?? id;
 
 function view(patch: Partial<PlayerView> = {}): PlayerView {

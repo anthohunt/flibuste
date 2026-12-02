@@ -38,7 +38,7 @@ async function client(port: number, name: string, id = identity(name)): Promise<
 describe('server integration', () => {
   it('2 humans + 2 bots play a 3-round game to gameOver', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
 
     a.send({ type: 'createRoom', rules: RULES3, timerMode: 'none' });
@@ -79,7 +79,7 @@ describe('server integration', () => {
 
   it('a disconnected player reconnects, resumes and keeps playing', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 2 }, timerMode: 'none' });
     const { room } = await a.waitType('room');
     a.send({ type: 'addBot', level: 'easy' });
@@ -115,7 +115,7 @@ describe('server integration', () => {
 
   it("timerMode '30s' (200 ms in test): the server plays for the idle human and marks the seat auto", async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 2 }, timerMode: '30s' });
     await a.waitType('room');
     a.send({ type: 'addBot', level: 'normal' });
@@ -149,7 +149,7 @@ describe('server integration', () => {
   it('recovery: a new server instance on the same DATA_DIR rebuilds the game from its journal', async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir);
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     a.send({ type: 'createRoom', rules: RULES3, timerMode: 'none' });
     const { room } = await a.waitType('room');
     a.send({ type: 'addBot', level: 'easy' });
@@ -190,7 +190,7 @@ describe('server integration', () => {
 
   it('a hard (Monte-Carlo) bot finishes a 2-round game in reasonable time', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 2 }, timerMode: 'none' });
     await a.waitType('room');
     a.send({ type: 'addBot', level: 'hard' });
@@ -206,7 +206,7 @@ describe('server integration', () => {
 
   it('full expansion: 3 humans (random legal) + 2 bots play 4 rounds to gameOver, up to 9 seats', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const c = await client(srv.port, 'Yaël');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 4, expansion: EXPANSION_ALL }, timerMode: 'none' });
@@ -251,7 +251,7 @@ describe('server integration', () => {
 
   it('La Tempête: 2 humans (random legal) + 2 bots play 4 rounds to gameOver; the pass phase is timed like bidding', async () => {
     const srv = await server(tmpDataDir(), { gameSeed: 'storm-25' }); // the storm is dealt twice in 4 rounds
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 4, custom: CUSTOM_ALL }, timerMode: '30s' });
     const created = await a.waitType('room');
@@ -287,7 +287,7 @@ describe('server integration', () => {
     // Seed found by search: with deterministic humans (first legal action) and Easy + Normal bots,
     // the storm is played twice in 4 rounds and both tricks are followed by a pass phase.
     const srv = await server(tmpDataDir(), { gameSeed: 'storm-25' });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 4, custom: CUSTOM_ALL }, timerMode: 'none' });
     const { room: created } = await a.waitType('room');
@@ -321,13 +321,13 @@ describe('server integration', () => {
     const after = seen.find((m) => m.view.phase === 'playing' && m.view.myGiven !== null);
     expect(after).toBeDefined();
     expect(after!.view.history.some((t) => t.storm)).toBe(true);
-    expect(after!.view.myGiven!.to).toBe(b.id.playerId); // Camille sits at Alix's left
+    expect(after!.view.myGiven!.to).toBe(b.id.playerId); // Camille sits at Ambre's left
     expect(after!.view.hand.map((c) => c.id)).not.toContain(after!.view.myGiven!.card.id);
   }, 70_000);
 
   it('rejects a known playerId with a wrong token', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const imposter = new Client(srv.port, { ...a.id, token: 'wrong' });
     clients.push(imposter);
     await imposter.connect();

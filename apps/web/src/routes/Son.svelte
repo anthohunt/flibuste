@@ -44,7 +44,7 @@
     slots: SlotId[];
   }
 
-  /** Ce qui décide du préchargement, donc ce qu'Alix doit avoir sous les yeux : un son très fréquent doit être court. */
+  /** Ce qui décide du préchargement, donc ce que l'opérateur doit avoir sous les yeux : un son très fréquent doit être court. */
   const FREQUENCE: Record<Frequence, string> = {
     'tres-haute': 'très souvent',
     haute: 'souvent',
@@ -102,7 +102,7 @@
   /**
    * La variante qui sort en ce moment, par slot. `choixLocal` écrit dans une Map et dans `localStorage` : ni l'un
    * ni l'autre n'est réactif, d'où le compteur. Une table recalculée plutôt qu'un `{#key}` sur toute la page :
-   * remonter le balisage refermerait les familles dépliées et renverrait Alix en haut de la page à chaque essai.
+   * remonter le balisage refermerait les familles dépliées et renverrait l'opérateur en haut de la page à chaque essai.
    */
   const retenues = $derived.by(() => {
     void version;

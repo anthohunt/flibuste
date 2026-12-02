@@ -31,7 +31,7 @@ async function playLesson(page: Page, index: number, wrongBid = false) {
 
 test('13 leçons classiques jouées : mauvaise annonce expliquée, puis objectifs atteints et fin', async ({ browser }) => {
   test.setTimeout(120000);
-  const player = await newPlayer(browser, server.base, 'Alix', { viewport: { width: 390, height: 844 }, testFlag: true, skipName: true });
+  const player = await newPlayer(browser, server.base, 'Ambre', { viewport: { width: 390, height: 844 }, testFlag: true, skipName: true });
   players.push(player);
   const page = player.page;
   await page.getByTestId('help').click();
@@ -60,7 +60,7 @@ test('13 leçons classiques jouées : mauvaise annonce expliquée, puis objectif
 });
 
 test('sortir du tutoriel puis recharger conserve la prochaine étape', async ({ browser }) => {
-  const player = await newPlayer(browser, server.base, 'Alix', { testFlag: true, skipName: true });
+  const player = await newPlayer(browser, server.base, 'Ambre', { testFlag: true, skipName: true });
   players.push(player);
   const page = player.page;
   await page.getByTestId('help').click();

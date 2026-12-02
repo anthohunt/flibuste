@@ -2,7 +2,7 @@
 //
 // POURQUOI ON NE L'ENVOIE PAS TELLE QUELLE. Une capture de téléphone moderne fait 2 à 5 Mio en PNG, sur un
 // écran de 1 200 px de large — soit dix fois le poids utile pour une image qu'on regardera sur un écran
-// d'ordinateur. Alix ouvre le jeu à une trentaine d'amis, souvent en 4G : envoyer 4 Mio depuis une salle
+// d'ordinateur. Le jeu est ouvert à une trentaine d'amis, souvent en 4G : envoyer 4 Mio depuis une salle
 // mal couverte, c'est un rapport qui n'arrive jamais et quelqu'un qui ne réessaie pas.
 //
 // CE QUE ÇA COÛTE, ET POURQUOI C'EST LE BON PRIX. On perd du détail — jamais celui qui compte : à 1 280 px de

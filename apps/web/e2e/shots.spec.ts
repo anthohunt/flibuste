@@ -66,7 +66,7 @@ async function fastShot(page: import('@playwright/test').Page, name: string) {
 test.skip(!process.env.SHOT_TAG, 'captures : lancer avec SHOT_TAG=before|after');
 
 test('captures cartes et gestes', async ({ browser }) => {
-  const p = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [600000, 600000] } });
+  const p = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [600000, 600000] } });
   players.push(p);
   const page = p.page;
 

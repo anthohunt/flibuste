@@ -51,7 +51,7 @@ describe('focus au changement d’écran (E3)', () => {
       lootAlliances: [],
       rules: { kraken: true, whale: true, loot: true, pirateAbilities: true, rounds: 5 },
     } as unknown as PlayerView;
-    attach(fakeTransport(), 'offline', { names: { me: 'Alix', p1: 'Anne' } });
+    attach(fakeTransport(), 'offline', { names: { me: 'Ambre', p1: 'Anne' } });
     game.view = v;
     render(RoundScore);
     const h1 = screen.getByTestId('score-round');

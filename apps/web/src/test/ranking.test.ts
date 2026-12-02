@@ -16,7 +16,7 @@ describe('classement et avatars (C13)', () => {
   });
   it('initiales par graphème : emoji et drapeaux entiers, deux mots', () => {
     expect(initialsOf('Anne Bonny')).toBe('AB');
-    expect(initialsOf('alix')).toBe('A');
+    expect(initialsOf('ambre')).toBe('A');
     expect(initialsOf('🏴‍☠️ Bob')).toBe('🏴‍☠️B');
     expect(initialsOf('')).toBe('?');
     expect(initialsOf('Œil-de-Faucon')).toBe('ŒD');

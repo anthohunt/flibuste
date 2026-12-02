@@ -79,7 +79,7 @@ describe('push', () => {
     servers.push(srv);
     const spy = vi.spyOn(srv.hub.pusher!, 'notify').mockResolvedValue(true);
 
-    const a = await new Client(srv.port, identity('Alix')).connect();
+    const a = await new Client(srv.port, identity('Ambre')).connect();
     clients.push(a);
     await a.hello();
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 2 }, timerMode: 'async' });

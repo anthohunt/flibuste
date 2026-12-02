@@ -690,7 +690,7 @@
      * seule fenêtre. On somme donc ce qui est VRAIMENT au-dessus et au-dessous d'elle :
      *   - le haut de la colonne (l'en-tête de l'app + la barre de laiton), mesuré à 120 px ;
      *   - la fente d'état (bandeau de tour, dernière carte posée), 58 px ;
-     *   - la barre « Jouer cette carte » quand elle est là, 72 px depuis son resserrage (rapport #10).
+     *   - la barre « Jouer cette carte » quand elle est là, 72 px depuis son resserrage (retour de test).
      * Le plancher descend à 72 px en paysage : sur un écran de 320 px de haut, 96 px de main ne PEUVENT pas
      * tenir, et un plancher qui ne tient pas n'est pas un plancher — c'est un débord garanti.
      */

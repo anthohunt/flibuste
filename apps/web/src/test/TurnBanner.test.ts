@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/svelte';
 import TurnBanner from '../components/TurnBanner.svelte';
 import type { PlayerView } from '../lib/types';
 
-const names = { me: 'Alix', p1: 'Maren', p2: 'Orsolo' };
+const names = { me: 'Ambre', p1: 'Maren', p2: 'Orsolo' };
 function view(patch: Partial<PlayerView> = {}): PlayerView {
   return {
     me: 'me',

@@ -33,7 +33,7 @@ describe('custom deck validation and live rooms', () => {
 
   it('persists and distributes exactly the chosen cards in a real websocket game', async () => {
     dir = tmpDataDir(); srv = await boot(dir, { nextRoundAutoMs: 10000 });
-    const a = await client('Alix'), b = await client('Camille'), c = await client('Anne');
+    const a = await client('Ambre'), b = await client('Camille'), c = await client('Anne');
     const full = { ...DEFAULT_RULES, rounds: 1, deals: [3], expansion: EXPANSION_ALL };
     const cardIds = buildDeck(full).map((card) => card.id).filter((id) => !['pirateking', 'parrot-x7', 'escape-2', 'loot-1'].includes(id));
     const rules = { ...full, cardIds };
@@ -74,7 +74,7 @@ describe('custom deck validation and live rooms', () => {
 
   it('refuses undersized updates and rechecks the actual seats when the host starts', async () => {
     dir = tmpDataDir(); srv = await boot(dir);
-    const a = await client('Alix'), b = await client('Camille');
+    const a = await client('Ambre'), b = await client('Camille');
     const rules = { ...DEFAULT_RULES, rounds: 1, cardIds: ['parrot-1', 'map-1'] };
     const created = a.waitType('room'); a.send({ type: 'createRoom', rules, timerMode: 'none' });
     const code = (await created).room.code;

@@ -13,7 +13,7 @@ import PlayerBadge from '../components/PlayerBadge.svelte';
 import AbilityDialog from '../components/AbilityDialog.svelte';
 import Table from '../routes/Table.svelte';
 
-const NAMES: Record<PlayerId, string> = { me: 'Alix', p1: 'Barbe-Noire', p2: 'Anne Bonny' };
+const NAMES: Record<PlayerId, string> = { me: 'Ambre', p1: 'Barbe-Noire', p2: 'Anne Bonny' };
 const who = (id: PlayerId) => NAMES[id] ?? id;
 
 const helm: Card = { id: 'pirate-helm', kind: 'pirate', pirate: 'helm' };
@@ -260,7 +260,7 @@ describe('le registre — ce qu’un pari raté a coûté', () => {
   it('le registre montre la perte en gris, et le total ne bouge pas d’un point', async () => {
     const { default: ScoreRow } = await import('../components/ScoreRow.svelte');
     const history = [won([{ player: 'me', card: { id: 'mermaid-1', kind: 'mermaid' } }, { player: 'p1', card: { id: 'pirateking', kind: 'pirateking' } }])];
-    const { getByTestId } = render(ScoreRow, { props: { score: score({}), name: 'Alix', total: -10, history } });
+    const { getByTestId } = render(ScoreRow, { props: { score: score({}), name: 'Ambre', total: -10, history } });
     const lost = getByTestId('lost-bonus');
     expect(lost.textContent).toContain('bonus perdus +40');
     expect(lost.dataset.points).toBe('40');

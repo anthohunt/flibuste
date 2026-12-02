@@ -8,7 +8,7 @@ import { SITUATIONS_BY_ID } from '../lib/situations';
 describe('codex — situations jouées', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    game.identity = { ...game.identity, name: 'Alix' };
+    game.identity = { ...game.identity, name: 'Ambre' };
   });
   afterEach(() => {
     closeSituation();
@@ -23,7 +23,7 @@ describe('codex — situations jouées', () => {
     expect(codex.situation?.id).toBe(sit.id);
     expect(game.view?.me).toBe('me');
     expect(game.names.anne).toBe('Anne');
-    expect(game.names.me).toBe('Alix');
+    expect(game.names.me).toBe('Ambre');
     expect(game.view?.currentPlayer).toBe('me');
     expect(play('pirateking')).toBe(true);
     // Anne puis Bob jouent (délai scripté), le pli se résout.

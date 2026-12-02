@@ -65,7 +65,7 @@ describe('http: survives malformed requests (B1)', () => {
     const srv = await boot(dataDir, { webDist });
     servers.push(srv);
     // a game in progress must survive
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 1 }, timerMode: 'none' });
     await a.waitType('room');
 
@@ -150,7 +150,7 @@ describe('ws upgrade: Origin allowlist (B12)', () => {
 describe('hub: message validation (B11)', () => {
   it('rejects non-object JSON (null, number, string, array, missing type) with bad-json and stays connected', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     for (const raw of ['null', '12345', '"str"', '[]', '{}', '{"type":5}', 'not json']) {
       const p = a.waitType('error');
       a.sendRaw(raw);
@@ -164,20 +164,20 @@ describe('hub: message validation (B11)', () => {
   });
 
   it('cleans the name: by code point (24), no control chars or <>, collapsed spaces, empty → Capitaine', async () => {
-    expect(cleanName('  Alix   Hunt ')).toBe('Alix Hunt');
+    expect(cleanName('  Ambre   Bonny ')).toBe('Ambre Bonny');
     expect(cleanName('<script>alert(1)</script>')).toBe('scriptalert(1)/script');
-    expect(cleanName('a bc​d')).toBe('abcd');
+    expect(cleanName('a\u0000b\u001fc\u200bd')).toBe('abcd');
     expect(cleanName('')).toBe('Capitaine');
     expect(cleanName('   ')).toBe('Capitaine');
     expect(cleanName(42)).toBe('Capitaine');
-    const emoji = '🏴‍☠️'.repeat(30); // many code points, none may be cut in half
+    const emoji = '🏴\u200d☠️'.repeat(30); // many code points, none may be cut in half
     const cut = cleanName(emoji);
     expect([...cut].length).toBe(24);
     for (const cp of cut) expect(cp.codePointAt(0)!).not.toBeLessThan(0x20);
     expect(cleanName('🦜'.repeat(30))).toBe('🦜'.repeat(24));
     // through the server
     const srv = await server();
-    const a = await client(srv.port, ' <b>Capitaine</b>   Crochet ');
+    const a = await client(srv.port, ' <b>Cap\u0007itaine</b>   Crochet ');
     a.send({ type: 'createRoom', rules: DEFAULT_RULES, timerMode: 'none' });
     const { room } = await a.waitType('room');
     expect(room.seats[0]!.name).toBe('bCapitaine/b Crochet');
@@ -190,7 +190,7 @@ describe('hub: message validation (B11)', () => {
 
   it('subscribePush: only at a table, endpoint ≤ 1024 chars https, bounded keys', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const sub = { endpoint: 'https://push.example/x', keys: { p256dh: 'k', auth: 'a' } };
     let p = a.waitType('error');
     a.send({ type: 'subscribePush', subscription: sub });
@@ -214,7 +214,7 @@ describe('hub: message validation (B11)', () => {
 
   it('removeSeat / replaceSeat: the seat must be an integer', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: DEFAULT_RULES, timerMode: 'none' });
     await a.waitType('room');
     for (const seat of ['abc', 1.5, null, undefined] as unknown as number[]) {
@@ -247,7 +247,7 @@ describe('hub: message validation (B11)', () => {
 describe('hub: rate limiting (B3)', () => {
   it('a flood gets one rate-limited error, then the socket is closed with 4008', async () => {
     const srv = await server({ rateLimit: true, rlMsgPerSec: 20, rlBurst: 40 });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     for (let i = 0; i < 200; i++) a.sendRaw('{"type":"leaveRoom"}');
     expect(await a.waitClose()).toBe(4008);
     expect(a.errors.filter((e) => e.code === 'rate-limited')).toHaveLength(1);
@@ -259,7 +259,7 @@ describe('hub: rate limiting (B3)', () => {
 
   it('createRoom is capped per identity, and per IP with a cap of its own', async () => {
     const srv = await server({ rateLimit: true, rlCreatePerMin: 3, rlCreatePerMinIp: 5 });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     for (let i = 0; i < 3; i++) {
       a.send({ type: 'createRoom', rules: DEFAULT_RULES, timerMode: 'none' });
       await a.waitType('room');
@@ -270,7 +270,7 @@ describe('hub: rate limiting (B3)', () => {
     expect(err.code).toBe('rate-limited');
     expect(err.msg).toMatch(/trop de tables créées/);
     // DÉBIT (2026-09-10) : une autre identité de la même IP (les tests partagent 127.0.0.1) n'hérite PAS du
-    // plafond d'Alix — c'était le 11e ami du wifi refusé (a7.3). L'adresse a le sien : 3 tables d'Alix
+    // plafond d'Ambre — c'était le 11e ami du wifi refusé (a7.3). L'adresse a le sien : 3 tables d'Ambre
     // (son refus n'a rien compté) + 2 de Camille = 5, et la 3e de Camille bute sur l'adresse.
     const b = await client(srv.port, 'Camille');
     for (let i = 0; i < 2; i++) {
@@ -285,7 +285,7 @@ describe('hub: rate limiting (B3)', () => {
 
   it('failed joinRoom attempts back off exponentially per IP', async () => {
     const srv = await server({ rateLimit: true, rlJoinFailBaseMs: 100 });
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     let p = a.waitType('error');
     a.send({ type: 'joinRoom', code: 'ZZZZ' });
     expect((await p).code).toBe('no-room'); // first miss → 100 ms penalty
@@ -308,7 +308,7 @@ describe('hub: rate limiting (B3)', () => {
 describe('errors: stable codes, French messages, no identifiers (B10)', () => {
   it('maps every refusal to a contract code with a French message', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const b = await client(srv.port, 'Camille');
     const expectErr = async (c: Client, code: string) => {
       const err = await c.waitType('error');

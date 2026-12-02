@@ -2,7 +2,7 @@
 // classement (`GET /api/leaderboard`).
 //
 // Une règle commande tout ce fichier : un score est une DÉCLARATION. Sans compte et sans partie rejouée côté
-// serveur, personne ne peut prouver qu'Alix a bien fait 220 points — le serveur refuse l'absurde, c'est
+// serveur, personne ne peut prouver qu'Ambre a bien fait 220 points — le serveur refuse l'absurde, c'est
 // tout. On n'essaie donc pas de prouver quoi que ce soit ici : on envoie ce que la vue de fin de partie dit,
 // UNE fois, et on sait s'arrêter quand ça rate.
 //
@@ -238,7 +238,7 @@ async function poster(p: PartieFinie, moi: string | undefined): Promise<Envoi> {
 // --- ce que CET appareil a déclaré -------------------------------------------------------------------------
 
 /**
- * Le classement se fait au PSEUDO, et un pseudo n'appartient à personne : deux amis qui prennent « Alix »
+ * Le classement se fait au PSEUDO, et un pseudo n'appartient à personne : deux amis qui prennent « Ambre »
  * n'ont qu'UNE ligne au tableau, portant le meilleur des deux. Sans rien d'autre, l'écran surligne cette ligne
  * comme « moi » pour les deux, et annonce à celui qui a fait 310 le 460 de l'autre comme étant le sien.
  *

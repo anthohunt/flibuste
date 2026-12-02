@@ -114,7 +114,7 @@ void feuilleAppliquee().then(() => {
   requestAnimationFrame(() => requestAnimationFrame(retirerCoquille));
   // La boucle des menus part CHERCHER ses 500 Kio une fois la taverne peinte — elle ne joue pas, aucun geste
   // n'est requis pour un simple téléchargement. Sans ça, le silence durait le temps du transfert APRÈS le
-  // premier appui : Alix l'entendait comme « la musique met du temps à relancer ». Le service worker la
+  // premier appui : un testeur l'entendait comme « la musique met du temps à relancer ». Le service worker la
   // garde ensuite pour de bon, donc le coût n'est payé qu'à la première visite.
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {

@@ -94,7 +94,7 @@ const salle = (patch: Partial<RoomView> = {}): RoomView =>
     status: 'lobby',
     rules: { kraken: false, whale: false, loot: false, pirateAbilities: false, rounds: 10 },
     timerMode: 'none',
-    seats: [siege(0, game.identity.playerId, 'Alix'), siege(1, 'camille', 'Camille')],
+    seats: [siege(0, game.identity.playerId, 'Ambre'), siege(1, 'camille', 'Camille')],
     ready: [],
     disconnectedSince: {},
     maxPlayers: 8,

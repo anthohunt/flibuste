@@ -308,7 +308,7 @@ export const SITUATIONS: readonly Situation[] = [
     title: 'Mener avec une fuite',
     format: 'trick',
     prompt: 'Tu ne veux pas de ce pli et c’est à toi de mener. Ouvre avec la Fuite : c’est Anne qui fixera la couleur.',
-    lesson: 'Après des fuites en tête, la première carte qui n’est pas une fuite décide : un numéro fixe sa couleur, un personnage laisse le pli libre. Ici Anne pose du Albatros : Bob doit suivre s’il joue un numéro.',
+    lesson: 'Après des fuites en tête, la première carte qui n’est pas une fuite décide : un numéro fixe sa couleur, un personnage laisse le pli libre. Ici Anne pose de l’Albatros : Bob doit suivre s’il joue un numéro.',
     spec: { rules: NO_POWERS, players: P, me: ME, hands: { me: ['escape-1', 'chest-13'], anne: ['parrot-9', 'chest-2'], bob: ['parrot-5', 'map-12'] }, bids: bids(0, 1, 0), trick: trick('me') },
     script: { plays: { anne: ['parrot-9'], bob: ['parrot-5'] } },
     mine: [{ card: 'escape-1' }],

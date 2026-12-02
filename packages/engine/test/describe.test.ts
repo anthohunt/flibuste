@@ -106,7 +106,7 @@ describe('describeTrickFr — one sentence per kind of resolution', () => {
 // CT-09 — « Le Kraken de Anne » : le patron `de ${nom}` n'élidait pas. Le verrou porte sur TOUTES les phrases
 // du moteur, pour qu'une nouvelle formulation ne réintroduise pas la faute.
 describe('élision — jamais « de » devant une voyelle', () => {
-  const VOYELLE = { a: 'Anne', b: 'Alix', c: 'Ines' };
+  const VOYELLE = { a: 'Anne', b: 'Ambre', c: 'Ines' };
   const phrases = (): string[] => [
     describeTrickFr(record(plays(kraken, num('parrot', 9), whale)), VOYELLE),
     describeTrickFr(record(plays(stingray, num('parrot', 9), kraken)), VOYELLE),
@@ -117,7 +117,7 @@ describe('élision — jamais « de » devant une voyelle', () => {
     describeTrickFr(record([{ player: 'a', card: pirate('helm'), removed: true }, { player: 'b', card: plank }, { player: 'c', card: num('map', 6) }]), VOYELLE),
     describeTrickFr(record([{ player: 'a', card: volley }, { player: 'b', card: num('parrot', 8) }]), VOYELLE),
   ];
-  it('aucune phrase ne contient « de Anne / de Alix / de Ines »', () => {
+  it('aucune phrase ne contient « de Anne / de Ambre / de Ines »', () => {
     for (const s of phrases()) for (const n of Object.values(VOYELLE)) expect(s, s).not.toContain(`de ${n}`);
   });
   it('les élisions sont bien écrites, avec l’apostrophe typographique', () => {

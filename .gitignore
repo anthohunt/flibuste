@@ -11,5 +11,3 @@ tools/bots/dist/
 tools/nn/dist/
 apps/web/playwright-report/
 apps/web/test-results/
-RAPPORT-PREPARATION.md
-outputs/

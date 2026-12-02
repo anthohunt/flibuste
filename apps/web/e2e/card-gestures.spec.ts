@@ -56,9 +56,9 @@ const centre = async (page: Page, selector: string) => {
 };
 
 test('un tap sélectionne la carte, la confirmation la joue', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [FROZEN, FROZEN] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [FROZEN, FROZEN] } });
+  players.push(ambre);
+  const page = ambre.page;
   await scene(page);
 
   await page.locator('button.hand-card[data-card-id="chest-5"]').click();
@@ -67,13 +67,13 @@ test('un tap sélectionne la carte, la confirmation la joue', async ({ browser }
   await expect(page.getByTestId('hand')).toHaveAttribute('data-count', '4');
   await expect(page.locator('button.hand-card[data-card-id="chest-5"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="trick"] [data-player="me"]')).toHaveCount(1);
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 test('appui puis glissé sur le feutre : la carte se lève, suit le doigt, et le dépôt la joue', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [FROZEN, FROZEN] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [FROZEN, FROZEN] } });
+  players.push(ambre);
+  const page = ambre.page;
   await scene(page);
 
   const card = page.locator('button.hand-card[data-card-id="chest-11"]');
@@ -99,13 +99,13 @@ test('appui puis glissé sur le feutre : la carte se lève, suit le doigt, et le
   await expect(page.locator('button.hand-card[data-card-id="chest-11"]')).toHaveCount(0);
   await expect(page.locator('[data-testid="trick"] [data-player="me"]')).toHaveCount(1);
   await expect(page.getByTestId('card-drag')).toHaveCount(0);
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 test('glissé annulé (relâché hors du feutre) : rien n’est joué, la carte retombe en place', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [FROZEN, FROZEN] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [FROZEN, FROZEN] } });
+  players.push(ambre);
+  const page = ambre.page;
   await scene(page);
 
   const card = page.locator('button.hand-card[data-card-id="chest-5"]');
@@ -133,13 +133,13 @@ test('glissé annulé (relâché hors du feutre) : rien n’est joué, la carte 
   await card.click();
   await page.getByTestId('confirm-card').click();
   await expect(page.getByTestId('hand')).toHaveAttribute('data-count', '4');
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 test('une carte injouable se glisse aussi, mais le dépôt est refusé et dit pourquoi', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [FROZEN, FROZEN] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [FROZEN, FROZEN] } });
+  players.push(ambre);
+  const page = ambre.page;
   await scene(page);
 
   const from = await centre(page, 'button.hand-card[data-card-id="parrot-12"]');
@@ -154,7 +154,7 @@ test('une carte injouable se glisse aussi, mais le dépôt est refusé et dit po
   await expect(page.getByTestId('toast')).toContainText(/couleur/i);
   await expect(page.getByTestId('hand')).toHaveAttribute('data-count', '5');
   await expect(page.locator('[data-testid="trick"] [data-player="me"]')).toHaveCount(0);
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 for (const [width,height] of [[390,720],[844,390]]) test('tactile : lâcher joue sans confirmation '+width+'x'+height, async ({browser})=>{

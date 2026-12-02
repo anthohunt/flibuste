@@ -26,9 +26,9 @@ import {
 } from '@flibuste/engine';
 import { dealSizeOf, effectiveBid, type BotProfile } from '@flibuste/bots';
 
-export type StupidKind = 'gift' | 'uselessTake' | 'skUnderMermaid';
+export type StupidKind = 'gift' | 'uselessTake' | 'kingUnderMermaid';
 
-export const STUPID_KINDS: readonly StupidKind[] = ['gift', 'uselessTake', 'skUnderMermaid'];
+export const STUPID_KINDS: readonly StupidKind[] = ['gift', 'uselessTake', 'kingUnderMermaid'];
 
 /** Ce qu'une carte candidate fait au pli tel qu'il est posé. */
 export interface Candidate {
@@ -164,7 +164,7 @@ export function judgePlay(view: PlayerView, action: Action, profile: BotProfile)
   if (card.kind === 'pirateking' && view.trick.plays.some((p) => effectiveKind(p) === 'mermaid')) {
     const alt = cands.find((c) => c.card !== action.cardId);
     if (alt) {
-      kinds.push('skUnderMermaid');
+      kinds.push('kingUnderMermaid');
       alternative ??= alt.key;
     }
   }

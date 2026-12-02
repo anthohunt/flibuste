@@ -108,7 +108,7 @@ test('rien avant le premier geste, et après lui seulement les sons fréquents',
   //
   // CE QUE CE TEST NE PEUT PAS VOIR, et qu'il faut donc écrire : il tourne en Chromium, qui prend toujours la
   // branche WebM/Opus (`audio.svelte.ts`, `ext()`). Le seul navigateur qui prend la branche AAC est Safari iOS —
-  // l'appareil sur lequel Alix joue — et les mêmes 27 slots y pèsent 98,9 Kio (101 268 o contre 78 093),
+  // l'appareil de test — et les mêmes 27 slots y pèsent 98,9 Kio (101 268 o contre 78 093),
   // soit +30 %. C'est assumé : le budget des 80 Kio est un budget d'octets Opus, et l'AAC paie sa compatibilité.
   // Le jour où ce dépassement gênera, il se règle dans `tools/audio/build.mjs` (le champ `precharge` du plan),
   // jamais dans un écran : quelques slots `haute` parmi les plus lourds sortent du préchargement et se chargent
@@ -187,7 +187,7 @@ test('l’essayage joue une variante, et le muet survit au rechargement', async 
   await famille.locator('summary').click();
   const fiche = famille.locator('article[data-slot]').first();
   const variantes = fiche.locator('[data-variante]');
-  await expect(variantes, 'trois variantes par slot, pour qu’Alix essaie et tranche').toHaveCount(3);
+  await expect(variantes, 'trois variantes par slot, pour essayer et trancher').toHaveCount(3);
 
   // On essaie une variante que le manifeste n'a PAS retenue : son fichier n'a donc jamais été demandé, et la
   // requête qui part est la preuve que le geste a bien atteint le moteur (le son, lui, ne s'observe pas d'ici).

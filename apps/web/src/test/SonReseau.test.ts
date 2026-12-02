@@ -67,7 +67,7 @@ const salle = (patch: Partial<RoomView> = {}): RoomView => ({
   status: 'lobby',
   rules: { kraken: true, whale: true, loot: true, pirateAbilities: true, rounds: 5 } as never,
   timerMode: '30s',
-  seats: [siege(0, CAPITAINE, 'Capitaine'), siege(1, moi(), 'Alix'), siege(2, BOB, 'Bob')],
+  seats: [siege(0, CAPITAINE, 'Capitaine'), siege(1, moi(), 'Ambre'), siege(2, BOB, 'Bob')],
   ready: [],
   disconnectedSince: {},
   maxPlayers: 8,
@@ -219,7 +219,7 @@ describe('le serveur qui joue à la place de quelqu’un', () => {
   it('un siège confié à un pirate de bois n’est pas un joueur absent : il ne racle pas une seconde fois', () => {
     enPartie();
     voir([]);
-    ws.receive({ type: 'room', room: salle({ status: 'playing', seats: [siege(0, CAPITAINE, 'Capitaine'), siege(1, moi(), 'Alix'), siege(2, BOB, 'Bob', 'normal')] }) });
+    ws.receive({ type: 'room', room: salle({ status: 'playing', seats: [siege(0, CAPITAINE, 'Capitaine'), siege(1, moi(), 'Ambre'), siege(2, BOB, 'Bob', 'normal')] }) });
     joues.length = 0; // le tabouret de `joueur-parti` a déjà dit que Bob avait quitté la tablée
 
     voir([BOB]);

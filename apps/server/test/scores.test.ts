@@ -1,7 +1,7 @@
 // `POST /api/scores` et `GET /api/leaderboard`.
 //
 // La question que ces tests tranchent n'est pas « le serveur sait-il additionner » — il n'additionne rien.
-// Un score est une DÉCLARATION du client : sans compte et sans rejouer la partie, rien ne prouve qu'Alix
+// Un score est une DÉCLARATION du client : sans compte et sans rejouer la partie, rien ne prouve qu'Ambre
 // a fait 220 points, et c'est assumé. Ce qui se vérifie ici, c'est donc :
 //
 //  1. Ce que le serveur REFUSE quand même : l'impossible (totaux hors bornes, tables de douze, zéro manche,
@@ -79,7 +79,7 @@ const partie = (extra: Record<string, unknown> = {}): Record<string, unknown> =>
   mode: 'online',
   rounds: 10,
   joueurs: [
-    { id: 'p1', nom: 'Alix', total: 220, bot: false },
+    { id: 'p1', nom: 'Ambre', total: 220, bot: false },
     { id: 'p2', nom: 'Camille', total: 180, bot: false },
   ],
   ...extra,
@@ -95,7 +95,7 @@ describe('POST /api/scores', () => {
     const { entrees, parties } = srv.hub.db.leaderboard('online', 20);
     expect(parties).toBe(1);
     expect(entrees).toEqual([
-      { nom: 'Alix', meilleur: 220, parties: 1, dernier: expect.any(Number) },
+      { nom: 'Ambre', meilleur: 220, parties: 1, dernier: expect.any(Number) },
       { nom: 'Camille', meilleur: 180, parties: 1, dernier: expect.any(Number) },
     ]);
   });
@@ -120,14 +120,14 @@ describe('POST /api/scores', () => {
     // celui qui tente de re-déclarer n'a pas à savoir qu'il a été ignoré.
     const rejeu = await poster(
       srv.port,
-      partie({ joueurs: [{ id: 'p1', nom: 'Alix', total: 999, bot: false }, { id: 'p2', nom: 'Camille', total: 1, bot: false }] }),
+      partie({ joueurs: [{ id: 'p1', nom: 'Ambre', total: 999, bot: false }, { id: 'p2', nom: 'Camille', total: 1, bot: false }] }),
     );
     expect(rejeu.status).toBe(201);
     expect(rejeu.corps).toEqual({ ok: true });
 
     const { entrees, parties } = srv.hub.db.leaderboard('online', 20);
     expect(parties).toBe(1);
-    expect(entrees.find((e) => e.nom === 'Alix')?.meilleur).toBe(220);
+    expect(entrees.find((e) => e.nom === 'Ambre')?.meilleur).toBe(220);
 
     // Et l'on ne peut pas non plus GREFFER un joueur sur une partie déjà connue.
     await poster(srv.port, partie({ joueurs: [...(partie().joueurs as unknown[]), { id: 'p9', nom: 'Intrus', total: 900, bot: false }] }));
@@ -213,7 +213,7 @@ describe('GET /api/leaderboard — déclarations historiques', () => {
     const srv = await server();
     expect(LIMITES.totalAbs).toBeGreaterThanOrEqual(1100);
     await poster(srv.port, partie({ code: 'TWOBOBS', joueurs: [{ id: 'p1', nom: 'Bob', total: 1100, bot: false }, { id: 'p2', nom: 'Bob', total: 200, bot: false }] }));
-    await poster(srv.port, partie({ code: 'WITHBOT', joueurs: [{ id: 'p1', nom: 'Alix', total: 300, bot: false }, { id: 'bot1', nom: 'Bot', total: 995, bot: true }] }));
+    await poster(srv.port, partie({ code: 'WITHBOT', joueurs: [{ id: 'p1', nom: 'Ambre', total: 300, bot: false }, { id: 'bot1', nom: 'Bot', total: 995, bot: true }] }));
     expect((await classement(srv.port)).entrees).toEqual([]);
     expect(srv.hub.db.sqlite.prepare('SELECT COUNT(*) AS n FROM scores').get()).toEqual({ n: 4 });
     expect((await poster(srv.port, partie({ code: 'ABSURDE', joueurs: [{ id: 'p1', nom: 'A', total: 100_000, bot: false }, { id: 'p2', nom: 'B', total: 0, bot: false }] }))).status).toBe(400);
@@ -257,7 +257,7 @@ describe('le classement se calcule en SQL', () => {
   it('répond depuis un index couvrant, sans jamais ouvrir la table', () => {
     const db = new Db(':memory:');
     jouer(db, 'ABCDEF', 'online', [
-      { id: 'p1', nom: 'Alix', total: 220, bot: false },
+      { id: 'p1', nom: 'Ambre', total: 220, bot: false },
       { id: 'p2', nom: 'Camille', total: 180, bot: false },
     ]);
     // L'index est partiel (`humaine = 1`) et couvrant : il porte `total`, `at` ET `code`, donc SQLite
@@ -329,7 +329,7 @@ describe('le classement se calcule en SQL', () => {
     const db = new Db(':memory:');
     const t0 = 1_700_000_000_000;
     jouer(db, 'ABCDEF', 'online', [
-      { id: 'p1', nom: 'Alix', total: 220, bot: false },
+      { id: 'p1', nom: 'Ambre', total: 220, bot: false },
       { id: 'p2', nom: 'Camille', total: 180, bot: false },
     ], t0);
     expect(db.leaderboard('online', 20, t0).entrees).toHaveLength(2);
@@ -349,22 +349,22 @@ describe('le classement se calcule en SQL', () => {
     const db = new Db(':memory:');
     const t0 = 1_700_000_000_000;
     jouer(db, 'ABCDEF', 'online', [
-      { id: 'p1', nom: 'Alix', total: 220, bot: false },
+      { id: 'p1', nom: 'Ambre', total: 220, bot: false },
       { id: 'p2', nom: 'Camille', total: 180, bot: false },
     ], t0);
     expect(db.leaderboard('online', 20, t0).parties).toBe(1);
     jouer(db, 'GHIJKL', 'online', [
-      { id: 'p1', nom: 'Alix', total: 300, bot: false },
+      { id: 'p1', nom: 'Ambre', total: 300, bot: false },
       { id: 'p2', nom: 'Camille', total: 90, bot: false },
     ], t0 + 1);
     const juste = db.leaderboard('online', 20, t0 + 2);
     expect(juste.parties).toBe(2);
-    expect(juste.entrees[0]).toMatchObject({ nom: 'Alix', meilleur: 300, parties: 2 });
+    expect(juste.entrees[0]).toMatchObject({ nom: 'Ambre', meilleur: 300, parties: 2 });
     db.close();
   });
 
   it('remplace l’index d’une base DÉJÀ EN SERVICE, et déclasse ses parties contre des bots', () => {
-    // Le cas qui n'arrive qu'une fois, et qu'on ne peut pas rejouer : la base d'Alix tourne déjà, avec
+    // Le cas qui n'arrive qu'une fois, et qu'on ne peut pas rejouer : la base de production tourne déjà, avec
     // l'ancien index (`bot = 0`, sans `code`) et des parties contre des bots au tableau. `CREATE INDEX IF
     // NOT EXISTS` garderait SILENCIEUSEMENT l'ancienne définition sous le même nom — la requête, elle,
     // rouvrirait la table à chaque affichage, et les parties contre des bots resteraient classées.
@@ -380,9 +380,9 @@ describe('le classement se calcule en SQL', () => {
       CREATE INDEX scores_classement ON scores(mode, nom, total, at) WHERE bot = 0;
     `);
     const ins = ancienne.prepare('INSERT INTO scores (code, playerId, at, mode, rounds, nom, total, bot) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
-    ins.run('AVECBOT', 'p1', 1, 'online', 10, 'Alix', 900, 0);
+    ins.run('AVECBOT', 'p1', 1, 'online', 10, 'Ambre', 900, 0);
     ins.run('AVECBOT', 'b1', 1, 'online', 10, 'Barbe-Noire', 400, 1);
-    ins.run('HUMAINS', 'p1', 2, 'online', 10, 'Alix', 310, 0);
+    ins.run('HUMAINS', 'p1', 2, 'online', 10, 'Ambre', 310, 0);
     ins.run('HUMAINS', 'p2', 2, 'online', 10, 'Camille', 280, 0);
     ancienne.close();
 
@@ -395,7 +395,7 @@ describe('le classement se calcule en SQL', () => {
     const { entrees, parties } = db.leaderboard('online', 20);
     expect(parties).toBe(1);
     expect(entrees).toEqual([
-      { nom: 'Alix', meilleur: 310, parties: 1, dernier: 2 },
+      { nom: 'Ambre', meilleur: 310, parties: 1, dernier: 2 },
       { nom: 'Camille', meilleur: 280, parties: 1, dernier: 2 },
     ]);
     // Et rouvrir la base ne refait pas l'index une seconde fois : la définition est déjà la bonne.
@@ -410,7 +410,7 @@ describe('le classement se calcule en SQL', () => {
     const now = 1_700_000_000_000;
     const jour = 24 * 3600_000;
     const humains: ScoreEntry[] = [
-      { id: 'p1', nom: 'Alix', total: 220, bot: false },
+      { id: 'p1', nom: 'Ambre', total: 220, bot: false },
       { id: 'p2', nom: 'Camille', total: 180, bot: false },
     ];
     jouer(db, 'VIEILLE', 'online', humains, now - 200 * jour);

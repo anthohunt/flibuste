@@ -21,7 +21,7 @@ test.afterAll(async () => {
 test('solo, Prêt au combat : « Manche 1 sur 5 · 6 cartes », fin après 5 manches', async ({ browser }) => {
   test.fixme(!engineReady, 'moteur : `DEAL_VARIANTS` / `dealsOf` (rules.deals) non livrés');
   test.setTimeout(300_000);
-  const me = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const me = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(me);
   const page = me.page;
   await page.getByTestId('solo').click();
@@ -62,7 +62,7 @@ test('solo, Prêt au combat : « Manche 1 sur 5 · 6 cartes », fin après 5 man
 
 test('Attaque éclair : 5 cartes dès la manche 1 (solo), et en ligne le serveur renvoie la variante', async ({ browser }) => {
   test.fixme(!engineReady, 'moteur : `DEAL_VARIANTS` / `dealsOf` (rules.deals) non livrés');
-  const me = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const me = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(me);
   const page = me.page;
   await page.getByTestId('solo').click();

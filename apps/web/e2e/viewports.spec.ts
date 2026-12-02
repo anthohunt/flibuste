@@ -16,7 +16,7 @@ test.afterAll(async () => {
 });
 
 async function checkBidButtons(browser: Browser, viewport: { width: number; height: number }) {
-  const me = await newPlayer(browser, ts.base, 'Alix', { viewport, testFlag: { botDelay: [0, 0] } });
+  const me = await newPlayer(browser, ts.base, 'Ambre', { viewport, testFlag: { botDelay: [0, 0] } });
   players.push(me);
   const page = me.page;
   await page.getByTestId('solo').click();

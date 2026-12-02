@@ -14,7 +14,7 @@ function finish(seed: string, phase: 'gameOver' | 'roundEnd' = 'gameOver', gameR
   expect(state.phase).toBe(phase);
   return state;
 }
-const setup = (seed: string) => ({ seed, names: { me: 'Alix' }, bots: { bot1: 'easy' } });
+const setup = (seed: string) => ({ seed, names: { me: 'Ambre' }, bots: { bot1: 'easy' } });
 
 beforeEach(() => localStorage.clear());
 describe('records solo persistants', () => {
@@ -34,7 +34,7 @@ describe('records solo persistants', () => {
     expect(readSoloRecords()).toHaveLength(1);
   });
   it('enregistre avant le podium, puis retrouve le même record après fermeture et reprise', () => {
-    const offline = new OfflineGame({ seed: 'before-podium', names: { me: 'Alix', p2: 'Camille' }, bots: {}, players: ['me', 'p2'], rules });
+    const offline = new OfflineGame({ seed: 'before-podium', names: { me: 'Ambre', p2: 'Camille' }, bots: {}, players: ['me', 'p2'], rules });
     for (let i = 0; i < 50 && offline.phase !== 'roundEnd'; i++) {
       const action = ['me', 'p2'].flatMap((p) => offline.view(p).legal)[0];
       if (!action) throw new Error('No legal action');

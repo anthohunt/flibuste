@@ -9,7 +9,7 @@ for(const [mode,width,height,mobile] of [['portrait',390,844,true],['paysage',84
   test('table Blender, vide et partie réelle',async({browser})=>{
    test.setTimeout(150000);
    const server=await startTestServer();
-   const alice=await newPlayer(browser,server.base,'Alix le joyeux');
+   const alice=await newPlayer(browser,server.base,'Ambre le joyeux');
    const bob=await newPlayer(browser,server.base,'Camille');
    const p=alice.page;
    try{

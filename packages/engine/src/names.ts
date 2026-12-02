@@ -15,7 +15,7 @@ export const SUIT_NAMES_FR: Record<Suit, string> = {
  * `SUIT_NAMES_FR` donne le nom nu, qu'on ne décapitalise jamais : ce sont des noms propres de couleurs.
  */
 export const SUIT_THE_FR: Record<Suit, string> = {
-  parrot: 'le Albatros',
+  parrot: 'l’Albatros',
   map: 'le Compas',
   chest: 'le Doublon',
   roger: 'le Pavillon',

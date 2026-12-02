@@ -159,7 +159,7 @@ describe('Roi des Flibustiers sous une sirène', () => {
     });
     const c = judgePlay(view, playOf(view.legal, 'pirateking'), PROFILE);
     expect(c).not.toBeNull();
-    expect(c!.kinds).toContain('skUnderMermaid');
+    expect(c!.kinds).toContain('kingUnderMermaid');
     expect(c!.wins).toBe(false);
   });
 });

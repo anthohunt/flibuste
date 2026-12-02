@@ -85,7 +85,7 @@ describe('store', () => {
     expect(game.shownTrick!.plays).toHaveLength(4);
     expect(game.view?.phase).not.toBe('roundEnd');
     // C'est le DERNIER pli de la manche, et on est en solo : la pause n'a pas de minuteur, elle attend le
-    // joueur (rapport #9 d'Alix). Attendre ne suffit donc plus — il faut taper, comme lui.
+    // joueur (retour de test). Attendre ne suffit donc plus — il faut taper, comme lui.
     expect(game.waitingSkip).toBe(true);
     await sleep(60);
     expect(game.shownTrick, 'la pause de fin de manche ne doit PAS se lever toute seule').not.toBeNull();

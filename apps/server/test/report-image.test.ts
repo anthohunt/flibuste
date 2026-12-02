@@ -68,7 +68,7 @@ describe('la capture jointe à un rapport', () => {
   });
 
   it('un rapport SANS capture reste valide — c’est le cas normal', () => {
-    const r = parseReport({ nom: 'Alix', genre: 'bug', texte: 'ça coince' });
+    const r = parseReport({ nom: 'Ambre', genre: 'bug', texte: 'ça coince' });
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.valeur.image).toBeNull();
@@ -77,7 +77,7 @@ describe('la capture jointe à un rapport', () => {
   });
 
   it('une capture refusée fait échouer le rapport ENTIER, elle ne s’efface pas en silence', () => {
-    const r = parseReport({ nom: 'Alix', genre: 'bug', texte: 'ça coince', image: 'pas-une-data-url' });
+    const r = parseReport({ nom: 'Ambre', genre: 'bug', texte: 'ça coince', image: 'pas-une-data-url' });
     expect(r.ok).toBe(false);
   });
 });
@@ -95,7 +95,7 @@ describe('la capture, en base', () => {
   });
 
   it('revient octet pour octet, et le dépouillement n’en charge que le POIDS', () => {
-    const r = parseReport({ nom: 'Alix', genre: 'bug', texte: 'regarde', image: url('image/webp', WEBP) });
+    const r = parseReport({ nom: 'Ambre', genre: 'bug', texte: 'regarde', image: url('image/webp', WEBP) });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     const id = db.insertReport(r.valeur);
@@ -112,7 +112,7 @@ describe('la capture, en base', () => {
   });
 
   it('un rapport sans capture rend null, il ne rend pas un tampon vide', () => {
-    const r = parseReport({ nom: 'Alix', genre: 'idee', texte: 'et si…' });
+    const r = parseReport({ nom: 'Ambre', genre: 'idee', texte: 'et si…' });
     if (!r.ok) throw new Error('rapport refusé');
     const id = db.insertReport(r.valeur);
     expect(db.reportImage(id)).toBeNull();

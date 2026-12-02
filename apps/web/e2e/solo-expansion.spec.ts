@@ -59,7 +59,7 @@ test('solo tout activé : les situations de l’extension à l’écran', async 
   await page.evaluate((seed) => sessionStorage.setItem('flibuste:test', JSON.stringify({ seed, botDelay: [0, 0] })), SEED);
   await page.getByTestId('solo').click();
   await expect(page.getByTestId('lobby-solo')).toBeVisible();
-  await page.getByLabel('Nom de pirate', {exact:true}).fill('Alix');
+  await page.getByLabel('Nom de pirate', {exact:true}).fill('Ambre');
   await page.getByTestId('rules-settings').locator('summary').click();
   // Toute l'extension (préréglage « Personnalisée » pour ouvrir la grille), 10 manches, 3 bots faciles.
   await chooseOption(page.getByTestId('preset-select'), 'custom');

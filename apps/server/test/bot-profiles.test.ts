@@ -1,4 +1,4 @@
-// Vague 6 (design v6 §1) : profils de bots — validation stricte, `ruthless`, `setBot`, persistance et
+// Profils de bots — validation stricte, `ruthless`, `setBot`, persistance et
 // recovery du profil, délai de réaction par siège, partie complète avec un bot Impitoyable et un bot perso.
 
 import { afterEach, describe, expect, it } from 'vitest';
@@ -49,7 +49,7 @@ const isRoom = (m: ServerMsg): m is Extract<ServerMsg, { type: 'room' }> => m.ty
 const CUSTOM: BotProfile = { force: 3, malice: 9, prudence: 7, bonus: 1, memory: 5, bluff: 8, powers: 4, reaction: 'slow' };
 
 async function lobby(port: number, rounds = 2): Promise<{ host: Client; code: string }> {
-  const host = await client(port, 'Alix');
+  const host = await client(port, 'Ambre');
   host.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds }, timerMode: 'none' });
   const { room } = await host.waitType('room');
   return { host, code: room.code };
@@ -216,7 +216,7 @@ describe('3. persistence and recovery of the profile', () => {
     expect(room.seats[1]).toMatchObject({ botLevel: 'custom', botProfile: { ...CUSTOM, reaction: 'fast' } });
     expect(room.seats[2]).toMatchObject({ botLevel: 'hard', botProfile: BOT_PRESETS.hard });
     // the human comes back and the game goes on to the end
-    const back = await client(srv2.port, 'Alix', host.id);
+    const back = await client(srv2.port, 'Ambre', host.id);
     back.autoplay = randomLegal;
     back.send({ type: 'resume', code });
     await back.waitType('gameOver', 20_000);
@@ -231,7 +231,7 @@ describe('3. persistence and recovery of the profile', () => {
       CREATE TABLE rooms (code TEXT PRIMARY KEY, hostId TEXT NOT NULL, rules TEXT NOT NULL, timerMode TEXT NOT NULL, status TEXT NOT NULL, gameId TEXT, created INTEGER NOT NULL, updated INTEGER NOT NULL DEFAULT 0);
       CREATE TABLE seats (code TEXT NOT NULL, idx INTEGER NOT NULL, playerId TEXT, botLevel TEXT, name TEXT NOT NULL, auto INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (code, idx));
       INSERT INTO rooms VALUES ('ABCD', 'p1', '${JSON.stringify(DEFAULT_RULES)}', 'none', 'lobby', NULL, ${Date.now()}, ${Date.now()});
-      INSERT INTO seats VALUES ('ABCD', 0, 'p1', NULL, 'Alix', 0);
+      INSERT INTO seats VALUES ('ABCD', 0, 'p1', NULL, 'Ambre', 0);
       INSERT INTO seats VALUES ('ABCD', 1, NULL, 'hard', 'Barbe-Noire', 0);
     `);
     old.close();

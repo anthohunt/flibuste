@@ -18,7 +18,7 @@ for (const count of [5, 8]) {
   test(`registre : ${count} joueurs, résumé discret et chaque ligne accessible`, async ({ browser }) => {
     fs.mkdirSync(out, { recursive: true });
     const server = await startTestServer();
-    const player = await newPlayer(browser, server.base, 'Alix le joyeux', { testFlag: { seed: 'playtest-20260915', botDelay: [30, 60] } });
+    const player = await newPlayer(browser, server.base, 'Ambre le joyeux', { testFlag: { seed: 'playtest-20260915', botDelay: [30, 60] } });
     const page = player.page;
     try {
       await page.getByTestId('solo').click();

@@ -15,7 +15,7 @@ for (const [name,width,height,mobile] of [['phone',390,780,true],['laptop',1440,
     await auditScreen(page,`${name}-home`);
     await capture(page,'menus',`${name}-home`);
     await page.getByTestId('friends').click();
-    await page.getByLabel('Nom de pirate',{exact:true}).fill('Alix le joyeux');
+    await page.getByLabel('Nom de pirate',{exact:true}).fill('Ambre le joyeux');
     await expect(page.getByLabel('Code d’embarquement')).toBeVisible();
     await auditScreen(page,`${name}-friends`);
     await capture(page,'menus',`${name}-friends`);

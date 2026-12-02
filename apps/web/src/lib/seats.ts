@@ -68,7 +68,7 @@ export function tableScale(width: number, height: number): number {
   const s = Math.min(width, height) / 390;
   // Le plancher etait a 1 : sur un ecran couche, la zone tombe a 348x216, le feutre retrecit a
   // 110 px mais les plaques restaient a 70x62 — plus grosses que la table, elles se chevauchaient
-  // et cachaient les cartes posees (capture d'Alix, ticket #4). Elles retrecissent desormais
+  // et cachaient les cartes posées (capture d'un testeur). Elles rétrécissent désormais
   // avec la table, sans descendre sous 0,62 : en dessous, les noms ne se lisent plus.
   return Math.min(1.4, Math.max(0.62, Math.round(s * 100) / 100));
 }

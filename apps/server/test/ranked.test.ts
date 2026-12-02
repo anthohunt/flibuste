@@ -27,7 +27,7 @@ async function board(srv: RunningServer, format = 'classic', players = 2): Promi
   return await response.json() as RankedBoard;
 }
 async function play(srv: RunningServer, rules: Rules, assisted = false, withBot = false) {
-  const a = await new Client(srv.port, identity('Alix')).connect(); clients.push(a); await a.hello();
+  const a = await new Client(srv.port, identity('Ambre')).connect(); clients.push(a); await a.hello();
   const b = await new Client(srv.port, identity('Camille')).connect(); clients.push(b); await b.hello();
   const made = a.waitType('room'); a.send({ type: 'createRoom', rules, timerMode: 'none' });
   const code = (await made).room.code;

@@ -7,7 +7,7 @@ const base: RoundScore = { round: 3, player: 'p1', bid: 2, effectiveBid: 2, tric
 
 describe('ScoreRow', () => {
   it('affiche ✓ quand pari == plis, avec le delta et le total', () => {
-    render(ScoreRow, { props: { score: base, name: 'Alix', total: 90 } });
+    render(ScoreRow, { props: { score: base, name: 'Ambre', total: 90 } });
     const chip = screen.getByTestId('bid-chip');
     expect(chip).toHaveTextContent('2→2');
     expect(chip.querySelector('.mark')).toHaveTextContent('✓');
@@ -41,7 +41,7 @@ describe('ScoreRow', () => {
       },
     ];
     const score: RoundScore = { ...base, bonus: 50, total: 90 };
-    render(ScoreRow, { props: { score, name: 'Alix', total: 90, history } });
+    render(ScoreRow, { props: { score, name: 'Ambre', total: 90, history } });
     expect(screen.getByLabelText('14 noir +20')).toBeInTheDocument();
     expect(screen.getByLabelText('Pirate capturé +30')).toBeInTheDocument();
   });
@@ -76,7 +76,7 @@ describe('ScoreRow — extension', () => {
       },
     ];
     const score: RoundScore = { ...base, bonus: 50, total: 90 };
-    render(ScoreRow, { props: { score, name: 'Alix', total: 90, history } });
+    render(ScoreRow, { props: { score, name: 'Ambre', total: 90, history } });
     expect(screen.getByLabelText('Casier de Davy Jones +20')).toBeInTheDocument();
     expect(screen.getByLabelText('Second capturé +30')).toBeInTheDocument();
     expect(screen.queryByLabelText(/Pirate capturé/)).toBeNull(); // retiré par la Planche
@@ -84,7 +84,7 @@ describe('ScoreRow — extension', () => {
 
   it('retombe sur le glyphe générique quand la somme ne colle pas', () => {
     const score: RoundScore = { ...base, bonus: 15, total: 55 };
-    render(ScoreRow, { props: { score, name: 'Alix', total: 55, history: [] } });
+    render(ScoreRow, { props: { score, name: 'Ambre', total: 55, history: [] } });
     expect(screen.getByLabelText('Bonus +15')).toBeInTheDocument();
   });
 });
