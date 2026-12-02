@@ -54,7 +54,7 @@ async function lireSalon(page: Page) {
 }
 
 test('solo : règles, plan de manches, tablée et niveaux des bots survivent au F5 — et la partie donne ce qui était annoncé', async ({ browser }) => {
-  const me = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const me = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(me);
   const page = me.page;
 

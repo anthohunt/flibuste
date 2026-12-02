@@ -15,9 +15,9 @@ test.afterAll(async () => {
 });
 
 test('appui long → zoom ; Codex → situation Kraken jouée → commentaire', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { seed: 'codex-1', botDelay: [0, 0] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { seed: 'codex-1', botDelay: [0, 0] } });
+  players.push(ambre);
+  const page = ambre.page;
 
   // Une partie solo, pour avoir une main.
   await page.getByTestId('solo').click();
@@ -84,13 +84,13 @@ test('appui long → zoom ; Codex → situation Kraken jouée → commentaire', 
   await expect(page.getByTestId('situation')).toHaveCount(0);
   await expect(codex).toBeVisible();
   await expect(codex.locator('[data-codex-id="kraken"]')).toBeVisible();
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 test('en pleine partie : le Codex s’ouvre, la situation se joue, la partie reprend', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { seed: 'codex-2', botDelay: [0, 0] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { seed: 'codex-2', botDelay: [0, 0] } });
+  players.push(ambre);
+  const page = ambre.page;
 
   // Une partie solo en cours : on parie, on est bien à la table.
   await page.getByTestId('solo').click();
@@ -124,5 +124,5 @@ test('en pleine partie : le Codex s’ouvre, la situation se joue, la partie rep
   await expect(page.getByTestId('codex')).toHaveCount(0);
   await expect(page.locator('[data-round="1"]')).toBeVisible({ timeout: 10_000 });
   await expect(page.locator('.hand-card')).not.toHaveCount(0);
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });

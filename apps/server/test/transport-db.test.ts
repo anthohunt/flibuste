@@ -75,7 +75,7 @@ const PIRATE = JSON.stringify({
 });
 
 const humains = (a: number, b: number): ScoreEntry[] => [
-  { id: 'p1', nom: 'Alix', total: a, bot: false },
+  { id: 'p1', nom: 'Ambre', total: a, bot: false },
   { id: 'p2', nom: 'Camille', total: b, bot: false },
 ];
 
@@ -136,7 +136,7 @@ describe('2. SQLite : le SQL est compilé une fois, pas à chaque carte posée',
     bases.push(db);
     const salle = { code: 'ABCDEF', hostId: 'p1', rules: DEFAULT_RULES, timerMode: 'none' as const, status: 'playing' as const, gameId: 'g1', created: 1, updated: 1 };
     const sieges = [
-      { code: 'ABCDEF', idx: 0, playerId: 'p1', botLevel: null, name: 'Alix', auto: false, hasLeft: false },
+      { code: 'ABCDEF', idx: 0, playerId: 'p1', botLevel: null, name: 'Ambre', auto: false, hasLeft: false },
       { code: 'ABCDEF', idx: 1, playerId: null, botLevel: 'normal' as const, name: 'Barbe-Noire', auto: false, hasLeft: false },
     ];
     const coup = { type: 'bid', player: 'p1', value: 1 } as Action;
@@ -145,7 +145,7 @@ describe('2. SQLite : le SQL est compilé une fois, pas à chaque carte posée',
     db.saveRoom(salle, sieges);
     db.appendAction('g1', 0, coup);
     db.touchRoom('ABCDEF');
-    db.upsertPlayer({ id: 'p1', token: 't', name: 'Alix' });
+    db.upsertPlayer({ id: 'p1', token: 't', name: 'Ambre' });
     db.getPlayer('p1');
 
     const prepare = vi.spyOn(db.sqlite, 'prepare');
@@ -181,7 +181,7 @@ describe('3. le classement se calcule hors de la boucle, et seulement ce qui a c
     }
     const horsBoucle = await db.classementHorsBoucle('tout', 20);
     expect(horsBoucle).toEqual(surBoucle.leaderboard('tout', 20));
-    expect(horsBoucle.entrees.map((e) => e.nom)).toEqual(['Camille', 'Alix']);
+    expect(horsBoucle.entrees.map((e) => e.nom)).toEqual(['Camille', 'Ambre']);
   });
 
   it('une partie en ligne ne périme pas le classement solo — mais bien celui de « tout »', () => {
@@ -212,7 +212,7 @@ describe('3. le classement se calcule hors de la boucle, et seulement ce qui a c
     await enVol;
     const apres = await db.classementHorsBoucle('online', 20);
     expect(apres.parties).toBe(2);
-    expect(apres.entrees[0]).toMatchObject({ nom: 'Alix', meilleur: 300 });
+    expect(apres.entrees[0]).toMatchObject({ nom: 'Ambre', meilleur: 300 });
   });
 
   it('cent lecteurs simultanés, un seul calcul, et le même tableau pour tous', async () => {
@@ -236,7 +236,7 @@ describe('3. le classement se calcule hors de la boucle, et seulement ce qui a c
       this.emit('error', new Error('panne simulée'));
     });
     const r = await db.classementHorsBoucle('online', 20);
-    expect(r).toEqual({ entrees: [{ nom: 'Alix', meilleur: 220, parties: 1, dernier: 1 }, { nom: 'Camille', meilleur: 180, parties: 1, dernier: 1 }], parties: 1 });
+    expect(r).toEqual({ entrees: [{ nom: 'Ambre', meilleur: 220, parties: 1, dernier: 1 }, { nom: 'Camille', meilleur: 180, parties: 1, dernier: 1 }], parties: 1 });
     expect(avertissements.mock.calls.map((c) => String(c[0]))).toEqual([expect.stringContaining('panne simulée')]);
   });
 

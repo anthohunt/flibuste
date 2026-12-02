@@ -38,7 +38,7 @@ export const SAMPLE_HAND: Card[] = [
 export const SAMPLE_LEGAL = new Set(['g03', 'g12', 'esc2', 'pir-gambler', 'tigress']);
 
 export const SAMPLE_PLAYERS = [
-  { id: 'p1', name: 'Alix' },
+  { id: 'p1', name: 'Ambre' },
   { id: 'p2', name: 'Camille' },
   { id: 'p3', name: 'Bot Facile' },
   { id: 'p4', name: 'Bot Difficile' },

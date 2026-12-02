@@ -73,7 +73,7 @@
 
   <h2 class="title text-lg">PlayerBadge</h2>
   <div class="grid grid-cols-2 gap-2">
-    <PlayerBadge name="Alix" bid={2} tricks={2} isMe active score={120} />
+    <PlayerBadge name="Ambre" bid={2} tricks={2} isMe active score={120} />
     <PlayerBadge name="Camille" bid={1} tricks={0} score={-10} />
     <PlayerBadge name="Bot Facile" bid={0} tricks={1} auto score={40} />
     <PlayerBadge name="Déconnecté" bid={null} tricks={0} connected={false} />

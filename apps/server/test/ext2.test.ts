@@ -73,7 +73,7 @@ describe('room codes — 6 letters', () => {
     // A room created before the change (4-letter code) is written straight into the database, as the old server left it.
     const dataDir = tmpDataDir();
     dirs.push(dataDir);
-    const host = identity('Alix');
+    const host = identity('Ambre');
     const legacy = new Db(path.join(dataDir, 'flibuste.db'));
     legacy.upsertPlayer({ id: host.playerId, token: host.token, name: host.name });
     const now = Date.now();
@@ -85,7 +85,7 @@ describe('room codes — 6 letters', () => {
 
     const srv = await server(dataDir);
     expect(srv.hub.rooms.has('WXYZ')).toBe(true);
-    const a = await client(srv.port, 'Alix', host); // hello re-attaches the legacy room
+    const a = await client(srv.port, 'Ambre', host); // hello re-attaches the legacy room
     const mine = await a.waitFor((m) => m.type === 'room' && m.room.code === 'WXYZ', 2000, true);
     expect(mine.type).toBe('room');
 
@@ -93,7 +93,7 @@ describe('room codes — 6 letters', () => {
     b.send({ type: 'joinRoom', code: 'wxyz' });
     const joined = await b.waitType('room');
     expect(joined.room.code).toBe('WXYZ');
-    expect(joined.room.seats.map((s) => s.name)).toEqual(['Alix', 'Camille']);
+    expect(joined.room.seats.map((s) => s.name)).toEqual(['Ambre', 'Camille']);
     b.send({ type: 'resume', code: 'WXYZ' });
     await b.waitType('room');
     expect(b.errors).toEqual([]);
@@ -135,7 +135,7 @@ describe('Vieux Loup (ghost) via the server', () => {
     '2 humans (first legal action), no bot, ghost by default: the game is played to gameOver, Vieux Loup never a seat nor an actor',
     async () => {
       const srv = await server();
-      const a = await client(srv.port, 'Alix');
+      const a = await client(srv.port, 'Ambre');
       const b = await client(srv.port, 'Camille');
       // no `ghost` flag: the engine's default (true at 2 players) applies
       a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, deals: [1, 2, 3] } as typeof DEFAULT_RULES, timerMode: 'none' });

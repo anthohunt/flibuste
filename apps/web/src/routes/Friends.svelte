@@ -23,7 +23,7 @@
      voix propre à doubler. -->
 <section class="friends flex flex-1 flex-col gap-6" data-testid="friends-screen" use:clac>
  <header class="flex items-center gap-3"><button class="icon-btn" onclick={()=>navigate('home')} aria-label="Retour à la taverne"><Icon name="home" size={20}/></button><h1 class="title text-3xl" tabindex="-1">Retrouve ta table</h1></header>
- <label class="flex flex-col gap-2">Nom de pirate<input class="input-parchment" aria-label="Nom de pirate" autocomplete="nickname" maxlength="20" placeholder="Alix le Joyeux" bind:value={name} oninput={()=>{nameError='';if(name.trim().length>=2)setMyName(name)}} aria-invalid={!!nameError}/></label>
+ <label class="flex flex-col gap-2">Nom de pirate<input class="input-parchment" aria-label="Nom de pirate" autocomplete="nickname" maxlength="20" placeholder="Ambre le Joyeux" bind:value={name} oninput={()=>{nameError='';if(name.trim().length>=2)setMyName(name)}} aria-invalid={!!nameError}/></label>
  {#if nameError}<p role="alert" class="text-ember-300" data-testid="name-error">{nameError}</p>{/if}
  <form class="panel-wood flex flex-col gap-4" data-testid="join-form" onsubmit={(e)=>{e.preventDefault();join()}}>
   <label class="flex flex-col gap-3">Code d’embarquement<input class="input-parchment invite-code" aria-label="Code d’embarquement" placeholder="ABCDEF" value={code} oninput={input} maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"/></label>

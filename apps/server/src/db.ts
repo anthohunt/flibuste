@@ -910,7 +910,7 @@ export class Db {
    * table à chaque affichage — et l'écrire ainsi ne coûte pas une ligne de plus.
    *
    * Le nom est comparé À L'IDENTIQUE. Sans compte, le pseudo est déjà une simple déclaration ; replier la
-   * casse (`COLLATE NOCASE`, qui ne replie que l'ASCII) fusionnerait « alix » et « Alix » mais pas
+   * casse (`COLLATE NOCASE`, qui ne replie que l'ASCII) fusionnerait « ambre » et « Ambre » mais pas
    * « émile » et « Émile » — une demi-règle surprend plus qu'une règle nette. Le nettoyage (espaces, longueur)
    * a lieu à l'écriture, il suffit à ce que le même pseudo tapé deux fois retombe sur la même ligne.
    *

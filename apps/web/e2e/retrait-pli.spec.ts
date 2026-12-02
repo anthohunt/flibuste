@@ -139,9 +139,9 @@ async function playMine(page: Page, cardId: string): Promise<void> {
 }
 
 test('Supplice de la planche : le pirate est écarté, il ne rejoint pas le gagnant, et la phrase se lit', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [FROZEN, FROZEN] }, viewport: { width: 390, height: 844 } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [FROZEN, FROZEN] }, viewport: { width: 390, height: 844 } });
+  players.push(ambre);
+  const page = ambre.page;
   await scene(page, 'plank', 'pirate-helm');
   await playMine(page, 'plank');
   await startProbe(page);
@@ -192,7 +192,7 @@ test('Supplice de la planche : le pirate est écarté, il ne rejoint pas le gagn
   expect(removed.max, `la carte écartée n’a pas quitté la table (${removed.first} → ${removed.max})`).toBeGreaterThan(removed.first + 15);
   expect(mine.min, `le reste du pli n’a pas rejoint le gagnant (${mine.first} → ${mine.min})`).toBeLessThan(mine.first - 60);
 
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 test('Casier de Davy Jones : le léviathan est marqué « détruite » et quitte la table de la même façon', async ({ browser }) => {

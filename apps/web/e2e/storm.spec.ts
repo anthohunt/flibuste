@@ -21,9 +21,9 @@ test('Tempête : ma carte part tout de suite, rien ne revient avant le dernier p
   // `trickPause` (vague 2, chantier 2.A) : la pause de lecture du verdict vaut 2,6 s en vrai — plus que le rythme
   // des bots de cette scène (2,5 s), qui auraient donc déjà passé leur carte quand la feuille de passe s'affiche.
   // On la raccourcit ici pour retrouver la marge que ce test suppose ; ce qu'il vérifie ne change pas.
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [BOT_DELAY, BOT_DELAY], trickPause: 300 } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [BOT_DELAY, BOT_DELAY], trickPause: 300 } });
+  players.push(ambre);
+  const page = ambre.page;
 
   // La scène : trois cartes chacun, tout le monde a parié, je mène avec la Tempête en main.
   await page.evaluate((delay) => {
@@ -109,5 +109,5 @@ test('Tempête : ma carte part tout de suite, rien ne revient avant le dernier p
   expect(['parrot-12', 'chest-6', 'parrot-4']).toContain(received[0]);
   expect(before.has(received[0]!)).toBe(false);
   await expect(page.getByTestId('pass-banner')).toHaveCount(0);
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });

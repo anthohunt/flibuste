@@ -63,7 +63,7 @@ async function poster(port: number, corps: unknown, ip = '10.0.0.1'): Promise<Re
 }
 
 const rapport = (extra: Record<string, unknown> = {}): Record<string, unknown> => ({
-  nom: 'Alix',
+  nom: 'Ambre',
   texte: 'La carte ne part pas quand je tape dessus.',
   genre: 'bug',
   ...extra,
@@ -80,7 +80,7 @@ describe('POST /api/report', () => {
 
     const lignes = srv.hub.db.listReports(10);
     expect(lignes).toHaveLength(1);
-    expect(lignes[0]).toMatchObject({ id: r.corps.id, genre: 'bug', nom: 'Alix', texte: 'La carte ne part pas quand je tape dessus.' });
+    expect(lignes[0]).toMatchObject({ id: r.corps.id, genre: 'bug', nom: 'Ambre', texte: 'La carte ne part pas quand je tape dessus.' });
     expect(lignes[0]!.at).toBeGreaterThan(0);
   });
 
@@ -311,7 +311,7 @@ describe('lecture au terminal (tools/reports.mjs)', () => {
     db.insertReport({
       at: Date.now(),
       genre: 'bug',
-      nom: 'Alix',
+      nom: 'Ambre',
       texte: 'La carte ne part pas.',
       contexte: JSON.stringify({ [`route${ESC}[2J`]: `table${ESC}]0;TERMINAL PIRATE${BEL}`, invisible: `${ESC}[8mcaché${ESC}[28m` }),
     });
@@ -324,7 +324,7 @@ describe('lecture au terminal (tools/reports.mjs)', () => {
       env: { ...process.env, NO_COLOR: '1' },
     });
 
-    expect(sortie).toContain('Alix');
+    expect(sortie).toContain('Ambre');
     expect(sortie).toContain('La carte ne part pas.');
     expect(sortie).not.toContain(ESC);
     expect(sortie).not.toContain(BEL);
@@ -357,18 +357,18 @@ describe('migration d’une base déjà en service', () => {
         PRIMARY KEY (gameId, idx));
       CREATE TABLE push_subs (playerId TEXT PRIMARY KEY, json TEXT NOT NULL);
     `);
-    ancienne.prepare('INSERT INTO players VALUES (?, ?, ?)').run('p1', 't1', 'Alix');
+    ancienne.prepare('INSERT INTO players VALUES (?, ?, ?)').run('p1', 't1', 'Ambre');
     ancienne
       .prepare('INSERT INTO rooms (code, hostId, rules, timerMode, status, gameId, created) VALUES (?, ?, ?, ?, ?, ?, ?)')
       .run('ABCDEF', 'p1', '{"rounds":10}', 'none', 'lobby', null, 42);
-    ancienne.prepare('INSERT INTO seats (code, idx, playerId, botLevel, name) VALUES (?, ?, ?, ?, ?)').run('ABCDEF', 0, 'p1', null, 'Alix');
+    ancienne.prepare('INSERT INTO seats (code, idx, playerId, botLevel, name) VALUES (?, ?, ?, ?, ?)').run('ABCDEF', 0, 'p1', null, 'Ambre');
     ancienne.close();
 
     const db = new Db(fichier);
-    expect(db.getPlayer('p1')).toEqual({ id: 'p1', token: 't1', name: 'Alix' });
+    expect(db.getPlayer('p1')).toEqual({ id: 'p1', token: 't1', name: 'Ambre' });
     // Les colonnes ajoutées par les migrations précédentes sont là, et `updated` a repris `created`.
     expect(db.getRoom('ABCDEF')?.updated).toBe(42);
-    expect(db.getSeats('ABCDEF')).toEqual([{ code: 'ABCDEF', idx: 0, playerId: 'p1', botLevel: null, botProfile: null, name: 'Alix', auto: false, hasLeft: false }]);
+    expect(db.getSeats('ABCDEF')).toEqual([{ code: 'ABCDEF', idx: 0, playerId: 'p1', botLevel: null, botProfile: null, name: 'Ambre', auto: false, hasLeft: false }]);
 
     // Et les deux tables neuves marchent tout de suite.
     expect(db.insertReport({ at: 1, genre: 'bug', nom: 'A', texte: 'test', contexte: null })).toBe(1);
@@ -379,7 +379,7 @@ describe('migration d’une base déjà en service', () => {
         rounds: 10,
         at: 2,
         joueurs: [
-          { id: 'p1', nom: 'Alix', total: 10, bot: false },
+          { id: 'p1', nom: 'Ambre', total: 10, bot: false },
           { id: 'p2', nom: 'Camille', total: 5, bot: false },
         ],
       }),

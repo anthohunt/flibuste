@@ -4,7 +4,7 @@ import { startTestServer, newPlayer, playStep } from './helpers';
 
 test('la même musique continue du jeu au bilan et au podium', async ({ browser }) => {
  const server = await startTestServer();
- const player = await newPlayer(browser, server.base, 'Alix le joyeux', {testFlag:{seed:'music-scores',botDelay:[30,60]}});
+ const player = await newPlayer(browser, server.base, 'Ambre le joyeux', {testFlag:{seed:'music-scores',botDelay:[30,60]}});
  const p = player.page;
  try {
   await p.addInitScript(() => {

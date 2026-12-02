@@ -84,7 +84,7 @@ function enPartie() {
 beforeEach(() => {
   joues.length = 0;
   localStorage.clear();
-  setMyName('Alix');
+  setMyName('Ambre');
   // Les réglages du son vivent dans le module, pas dans l'instance : sans remise à zéro, un test hériterait
   // du volume (ou du muet) laissé par le précédent.
   setReglage('muet', false);
@@ -288,7 +288,7 @@ describe('le codex et le signalement', () => {
     await fireEvent.click(screen.getByTestId('report-open'));
     expect(screen.getByTestId('report-sheet')).toBeInTheDocument();
     // Le pseudo est déjà là : personne ne retape son nom pour signaler un bug.
-    expect(screen.getByTestId('report-nom')).toHaveValue('Alix');
+    expect(screen.getByTestId('report-nom')).toHaveValue('Ambre');
   });
 });
 

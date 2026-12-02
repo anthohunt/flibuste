@@ -473,7 +473,7 @@ export function parseImage(brut: unknown): Validation<{ image: Buffer; imageType
 
 /**
  * Un score est une DÉCLARATION du client, pas une vérité : sans compte et sans rejouer la partie côté
- * serveur, rien ici ne peut prouver qu'Alix a bien fait 220 points. C'est assumé — c'est le prix d'un jeu
+ * serveur, rien ici ne peut prouver qu'Ambre a bien fait 220 points. C'est assumé — c'est le prix d'un jeu
  * sans authentification, et entre trente amis c'est le bon prix.
  *
  * Ce que le serveur PEUT faire, et fait : refuser l'impossible. Un total hors de [-1000, 1000], plus de dix

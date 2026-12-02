@@ -24,9 +24,9 @@ async function setRange(input: Locator, value: number): Promise<void> {
 }
 
 test('Personnalisé 3 manches / 4 cartes → « Manche 1 sur 3 · 4 cartes »', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { seed: 'deals-custom-1', botDelay: [0, 0] } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { seed: 'deals-custom-1', botDelay: [0, 0] } });
+  players.push(ambre);
+  const page = ambre.page;
   await page.getByTestId('solo').click();
   await expect(page.getByTestId('lobby-solo')).toBeVisible();
   // Les réglages du salon vivent sous « Règles et manches », replié par défaut.
@@ -49,5 +49,5 @@ test('Personnalisé 3 manches / 4 cartes → « Manche 1 sur 3 · 4 cartes »', 
   await expect(page.getByTestId('round')).toContainText('4 cartes');
   await expect(page.getByTestId('round')).toHaveAttribute('data-cards', '4');
   await expect(page.getByTestId('hand')).toHaveAttribute('data-count', '4');
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });

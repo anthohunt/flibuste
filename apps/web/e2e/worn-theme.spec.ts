@@ -17,7 +17,7 @@ test.describe(mode,()=>{
 test('matières : menus, dialogues et partie complète sur backend réel',async({browser})=>{
  test.setTimeout(240000);
  const server=await startTestServer();
- const alice=await newPlayer(browser,server.base,'Alix le joyeux');
+ const alice=await newPlayer(browser,server.base,'Ambre le joyeux');
  const bob=await newPlayer(browser,server.base,'Camille');
  const p=alice.page;
  await p.emulateMedia({reducedMotion:'reduce'});

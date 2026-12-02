@@ -61,9 +61,9 @@ function vueFinie(scores: Record<string, number>, roundScores: RoundScore[] = []
 
 const tablee = (over: Partial<Tablee> = {}): Tablee => ({
   mode: 'solo',
-  nom: (id) => (id === 'p1' ? 'Alix' : id === 'p2' ? 'Camille' : 'Pirate de bois'),
+  nom: (id) => (id === 'p1' ? 'Ambre' : id === 'p2' ? 'Camille' : 'Pirate de bois'),
   bot: (id) => id.startsWith('bot'),
-  moi: 'uuid-alix',
+  moi: 'uuid-ambre',
   ...over,
 });
 
@@ -79,7 +79,7 @@ beforeEach(() => {
   // La trace « ce que cet appareil a déclaré » vit dans localStorage : sans ce ménage, un envoi réussi d'un
   // test déciderait du surlignage « moi » du suivant.
   localStorage.clear();
-  game.identity = { ...game.identity, name: 'Alix' };
+  game.identity = { ...game.identity, name: 'Ambre' };
 });
 
 afterEach(() => {
@@ -108,7 +108,7 @@ describe('la partie qui part au tableau', () => {
     expect(p.mode).toBe('solo');
     expect(p.rounds).toBe(5);
     expect(p.joueurs).toEqual([
-      { id: 'uuid-alix', nom: 'Alix', total: 120, bot: false },
+      { id: 'uuid-ambre', nom: 'Ambre', total: 120, bot: false },
       { id: 'bot:1', nom: 'Pirate de bois', total: 40, bot: true },
     ]);
   });
@@ -196,10 +196,10 @@ describe('la partie qui part au tableau', () => {
 
 describe('la lecture du classement', () => {
   it('demande la vue voulue et écarte les lignes bancales sans vider l’écran', async () => {
-    bouchon(() => reponse({ entrees: [entree('Alix', 240, 3), { meilleur: 99 }, { nom: '  ', meilleur: 1 }, entree('Camille', 180)], parties: 7 }));
+    bouchon(() => reponse({ entrees: [entree('Ambre', 240, 3), { meilleur: 99 }, { nom: '  ', meilleur: 1 }, entree('Camille', 180)], parties: 7 }));
     const c = await chargerClassement('tout', 5);
     expect(appels[0]!.url).toBe('/api/leaderboard?mode=tout&limite=5');
-    expect(c.entrees.map((e) => e.nom)).toEqual(['Alix', 'Camille']);
+    expect(c.entrees.map((e) => e.nom)).toEqual(['Ambre', 'Camille']);
     expect(c.parties).toBe(7);
   });
 
@@ -219,7 +219,7 @@ describe('l’écran du tableau d’honneur', () => {
   const certified = (entries: ReturnType<typeof entree>[]) => ({ format: 'classic', players: 5, historical: 0, parties: entries.length ? 2 : 0,
     entrees: entries.map((e, i) => ({ ...e, playerId: `verified-${i}`, gameId: `game-${i}`, conditions: { players: 5, bots: [], rules: { kraken: false, whale: false, loot: false, pirateAbilities: true, rounds: 10 } } })) });
   it('sépare records solo et classement certifié et affiche les conditions au clic', async () => {
-    bouchon(() => reponse(certified([entree('Camille', 310), entree('Alix', 220)])));
+    bouchon(() => reponse(certified([entree('Camille', 310), entree('Ambre', 220)])));
     render(Leaderboard);
     await waitFor(() => expect(screen.getByText('Camille')).toBeInTheDocument());
     expect(screen.getByTestId('solo-records')).toBeInTheDocument();
@@ -230,15 +230,15 @@ describe('l’écran du tableau d’honneur', () => {
     expect(appels.some((a) => a.url.includes('format=classic&players=5'))).toBe(true);
   });
   it('garde deux homonymes comme deux identités distinctes', async () => {
-    bouchon(() => reponse(certified([entree('Alix', 310), entree('Alix', 220)])));
+    bouchon(() => reponse(certified([entree('Ambre', 310), entree('Ambre', 220)])));
     render(Leaderboard);
-    await waitFor(() => expect(screen.getAllByText('Alix')).toHaveLength(2));
+    await waitFor(() => expect(screen.getAllByText('Ambre')).toHaveLength(2));
     expect(screen.getByTestId('note-pseudo')).toHaveTextContent('restent séparés');
   });
   it('n’attribue pas à cet appareil une ligne par le seul pseudo', async () => {
-    bouchon(() => reponse(certified([entree('Alix', 310)])));
+    bouchon(() => reponse(certified([entree('Ambre', 310)])));
     const { container } = render(Leaderboard);
-    await waitFor(() => expect(screen.getByText('Alix')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Ambre')).toBeInTheDocument());
     expect(container.querySelector('.moi')).toBeNull();
   });
   it('explique un tableau vide et l’exclusion des déclarations historiques', async () => {
@@ -274,7 +274,7 @@ describe('l’écran de fin laisse les scores à leur source', () => {
       rules: { rounds: 5 },
       timerMode: 'none',
       seats: [
-        { idx: 0, playerId: game.identity.playerId, name: 'Alix', botLevel: null, connected: true },
+        { idx: 0, playerId: game.identity.playerId, name: 'Ambre', botLevel: null, connected: true },
         { idx: 1, playerId: 'autre', name: 'Camille', botLevel: null, connected: true },
       ],
       ready: [],
@@ -287,7 +287,7 @@ describe('l’écran de fin laisse les scores à leur source', () => {
   function fin(mode: 'offline' | 'online' | 'scenario', capitaine = game.identity.playerId) {
     if (mode === 'online') online.room = salle(capitaine);
     attach(transport(), mode, {
-      names: { p1: 'Alix', p2: 'Camille' },
+      names: { p1: 'Ambre', p2: 'Camille' },
       room: mode === 'online' ? { code: 'ZZZZZZ', host: capitaine === game.identity.playerId } : null,
     });
     game.view = vueFinie({ p1: 120, p2: 90 }, [manche(1, 'p1', 1, 1, 20)]);
@@ -349,7 +349,7 @@ describe('l’écran de fin laisse les scores à leur source', () => {
     bouchon(() => reponse({ ok: true }, 201));
     // Une partie solo compte TOUJOURS un bot — c'est la première partie de tout le monde, et elle n'ira
     // jamais au tableau. Le dire ici est le seul moment où ça évite de croire à un bug.
-    attach(transport(), 'offline', { names: { p1: 'Alix', 'bot:1': 'Barbe-Noire' }, bots: { 'bot:1': 'easy' } });
+    attach(transport(), 'offline', { names: { p1: 'Ambre', 'bot:1': 'Barbe-Noire' }, bots: { 'bot:1': 'easy' } });
     game.view = vueFinie({ p1: 120, 'bot:1': 40 }, [manche(1, 'p1', 1, 1, 20)]);
     render(GameOver);
     await waitFor(() => expect(screen.getByTestId('solo-record-notice')).toBeInTheDocument());
@@ -378,10 +378,10 @@ describe('les portes du tableau d’honneur', () => {
   });
 
   it('le tableau ouvert depuis la fin de partie sait y retourner', async () => {
-    bouchon(() => reponse({ entrees: [entree('Alix', 300)], parties: 1 }));
+    bouchon(() => reponse({ entrees: [entree('Ambre', 300)], parties: 1 }));
     // Sans cette porte, aller voir sa place depuis le podium coûte le bouton « Rejouer » à qui joue en PWA iOS
     // installée : il n'y a pas de Précédent, et la seule sortie du tableau quitte la table.
-    attach(transport(), 'offline', { names: { p1: 'Alix', p2: 'Camille' } });
+    attach(transport(), 'offline', { names: { p1: 'Ambre', p2: 'Camille' } });
     game.view = vueFinie({ p1: 120, p2: 90 });
     render(Leaderboard);
     await tick();
@@ -392,7 +392,7 @@ describe('les portes du tableau d’honneur', () => {
   });
 
   it('sans partie finie, le tableau ne propose pas de podium où retourner', async () => {
-    bouchon(() => reponse({ entrees: [entree('Alix', 300)], parties: 1 }));
+    bouchon(() => reponse({ entrees: [entree('Ambre', 300)], parties: 1 }));
     render(Leaderboard);
     await tick();
     expect(screen.getByTestId('multi-records')).toBeInTheDocument();

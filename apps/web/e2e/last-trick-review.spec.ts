@@ -16,7 +16,7 @@ for(const [mode,width,height,seats,mobile] of [['portrait',390,780,8,true],['pay
   test.use({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
   test('le dernier pli reste lisible jusqu’à Continuer',async({browser})=>{
    const server=await startTestServer();
-   const player=await newPlayer(browser,server.base,'Alix le joyeux',{testFlag:{seed:'playtest-20260915',botDelay:[30,60]}});
+   const player=await newPlayer(browser,server.base,'Ambre le joyeux',{testFlag:{seed:'playtest-20260915',botDelay:[30,60]}});
    const p=player.page;
    try{
     await p.getByTestId('solo').click();
@@ -55,7 +55,7 @@ for(const [mode,width,height,seats,mobile] of [['portrait',390,780,8,true],['pay
 
 test('en ligne : les plis intermédiaires et le dernier progressent sans validation',async({browser})=>{
  const server=await startTestServer();
- const a=await newPlayer(browser,server.base,'Alix le joyeux');
+ const a=await newPlayer(browser,server.base,'Ambre le joyeux');
  const b=await newPlayer(browser,server.base,'Camille');
  try{
   const code=await createRoom(a.page,{bots:3,preset:'classic',deals:'standard',timer:'Sans limite'});

@@ -9,7 +9,7 @@ for (const [name,width,height,mobile] of [['phone-small',354,652,true],['phone',
  test.describe(name,()=>{
   test.use({viewport:{width,height},isMobile:mobile,hasTouch:mobile});
   test('sélection, premier joueur, outils et verdict restent accessibles',async({browser})=>{
-   const server=await startTestServer();const player=await newPlayer(browser,server.base,'Alix le joyeux',{testFlag:{seed:'playtest-20260915',botDelay:[60,90]}});const p=player.page;
+   const server=await startTestServer();const player=await newPlayer(browser,server.base,'Ambre le joyeux',{testFlag:{seed:'playtest-20260915',botDelay:[60,90]}});const p=player.page;
    try{
     fs.mkdirSync(out,{recursive:true});
     await p.getByTestId('solo').click();

@@ -82,7 +82,7 @@ describe('AbilityDialog — extension', () => {
     const onchoose = vi.fn();
     render(AbilityDialog, { props: { pirate: 'hexer', players: SAMPLE_PLAYERS, me: 'p1', onchoose } });
     expect(screen.getByRole('heading', { name: 'Mathilde la Sorcière' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Alix' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Ambre' })).toBeNull();
     await fireEvent.click(screen.getByRole('button', { name: 'Bot Facile' }));
     expect(onchoose).toHaveBeenCalledWith({ target: 'p3' });
   });
@@ -115,7 +115,7 @@ describe('AbilityDialog — extension', () => {
     const items = screen.getByTestId('ability-queue').querySelectorAll('li');
     expect(items).toHaveLength(2);
     expect(items[0]).toHaveAttribute('aria-current', 'step');
-    expect(items[1]).toHaveAttribute('aria-label', 'Gaspard l’Ajusteur — Alix');
+    expect(items[1]).toHaveAttribute('aria-label', 'Gaspard l’Ajusteur — Ambre');
     expect(screen.getByRole('heading', { name: 'Maren la Timonière' })).toBeInTheDocument();
   });
 });

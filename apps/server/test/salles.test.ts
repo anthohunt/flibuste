@@ -177,12 +177,12 @@ describe('2. quitter une partie, ça tient au redémarrage', () => {
    * nouveau enfermé — pour sept jours.
    */
   /**
-   * Alix quitte une partie où Camille reste (sans elle, plus aucun humain : la partie s'arrêterait, voir
+   * Ambre quitte une partie où Camille reste (sans elle, plus aucun humain : la partie s'arrêterait, voir
    * le 6), puis tout le monde ferme et le serveur redémarre.
    */
-  async function departPuisRelance(dataDir: string, alix: ReturnType<typeof identity>): Promise<string> {
+  async function departPuisRelance(dataDir: string, ambre: ReturnType<typeof identity>): Promise<string> {
     const srv1 = await server(dataDir);
-    const a = await client(srv1.port, 'Alix', alix);
+    const a = await client(srv1.port, 'Ambre', ambre);
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 3 }, timerMode: 'none' });
     const code = (await a.waitType('room')).room.code;
     const camille = await client(srv1.port, 'Camille');
@@ -193,8 +193,8 @@ describe('2. quitter une partie, ça tient au redémarrage', () => {
     a.send({ type: 'start' });
     await a.waitType('view');
     a.send({ type: 'leaveRoom' });
-    await a.waitFor((m) => isRoom(m) && m.room.left.includes(alix.playerId));
-    expect(srv1.hub.db.getSeats(code).find((s) => s.playerId === alix.playerId)?.hasLeft).toBe(true);
+    await a.waitFor((m) => isRoom(m) && m.room.left.includes(ambre.playerId));
+    expect(srv1.hub.db.getSeats(code).find((s) => s.playerId === ambre.playerId)?.hasLeft).toBe(true);
 
     await Promise.all([a.close(), camille.close()]);
     clients = clients.filter((c) => c !== a && c !== camille);
@@ -205,12 +205,12 @@ describe('2. quitter une partie, ça tient au redémarrage', () => {
 
   it("le départ survit à la relance : il n'est plus remis dans la partie, et la porte reste ouverte", async () => {
     const dataDir = tmpDataDir();
-    const alix = identity('Alix');
-    const code = await departPuisRelance(dataDir, alix);
+    const ambre = identity('Ambre');
+    const code = await departPuisRelance(dataDir, ambre);
 
     const srv2 = await server(dataDir);
     expect(srv2.hub.rooms.get(code)?.status).toBe('playing'); // la table, elle, continue sans lui
-    const b = await client(srv2.port, 'Alix', alix);
+    const b = await client(srv2.port, 'Ambre', ambre);
     // Il n'est plus rattaché à cette salle : il peut créer la sienne, tout de suite.
     b.send({ type: 'createRoom', rules: DEFAULT_RULES, timerMode: 'none' });
     const neuve = await b.waitType('room');
@@ -220,8 +220,8 @@ describe('2. quitter une partie, ça tient au redémarrage', () => {
 
   it('une partie que TOUS ses humains avaient quittée n’est pas rejouée pour personne', async () => {
     const dataDir = tmpDataDir();
-    const alix = identity('Alix');
-    const code = await departPuisRelance(dataDir, alix);
+    const ambre = identity('Ambre');
+    const code = await departPuisRelance(dataDir, ambre);
     // Une base d'avant l'arrêt des parties désertées : Camille aussi est marquée partie, la salle `playing`.
     const db = new Db(`${dataDir}/flibuste.db`);
     db.sqlite.prepare('UPDATE seats SET hasLeft = 1 WHERE code = ? AND playerId IS NOT NULL').run(code);
@@ -233,16 +233,16 @@ describe('2. quitter une partie, ça tient au redémarrage', () => {
 
   it("la porte reste ouverte : celui qui a quitté peut revenir à sa table par son code, même après relance", async () => {
     const dataDir = tmpDataDir();
-    const alix = identity('Alix');
-    const code = await departPuisRelance(dataDir, alix);
+    const ambre = identity('Ambre');
+    const code = await departPuisRelance(dataDir, ambre);
 
     const srv2 = await server(dataDir);
-    const b = await client(srv2.port, 'Alix', alix);
+    const b = await client(srv2.port, 'Ambre', ambre);
     b.send({ type: 'resume', code });
     const revenu = await b.waitFor((m) => isRoom(m) && m.room.code === code);
     if (!isRoom(revenu)) throw new Error('unreachable');
-    expect(revenu.room.left).not.toContain(alix.playerId);
-    expect(srv2.hub.db.getSeats(code).find((s) => s.playerId === alix.playerId)?.hasLeft).toBe(false);
+    expect(revenu.room.left).not.toContain(ambre.playerId);
+    expect(srv2.hub.db.getSeats(code).find((s) => s.playerId === ambre.playerId)?.hasLeft).toBe(false);
   });
 });
 
@@ -256,7 +256,7 @@ describe('3. un journal amputé se VOIT', () => {
   it('une partie dont il manque des coups est close, pas ressuscitée amputée', async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir);
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 3 }, timerMode: 'none' });
     const code = (await a.waitType('room')).room.code;
     a.send({ type: 'addBot', level: 'easy' });
@@ -284,7 +284,7 @@ describe('3. un journal amputé se VOIT', () => {
     expect(srv2.hub.rooms.has(code)).toBe(false);
     expect(srv2.hub.db.getRoom(code)?.status).toBe('over');
     // Celui qui y était assis apprend ce qui est arrivé à SA partie — pas un « Pas de table » muet.
-    const b = await client(srv2.port, 'Alix', a.id);
+    const b = await client(srv2.port, 'Ambre', a.id);
     b.send({ type: 'resume', code });
     const refus = await b.waitType('error');
     expect(refus.code).toBe('no-room');
@@ -300,7 +300,7 @@ describe('3. un journal amputé se VOIT', () => {
   it('un journal complet passe : le compteur ne crie pas au loup', async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir);
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 3 }, timerMode: 'none' });
     const code = (await a.waitType('room')).room.code;
     a.send({ type: 'addBot', level: 'easy' });
@@ -316,7 +316,7 @@ describe('3. un journal amputé se VOIT', () => {
 
     const srv2 = await server(dataDir);
     expect(srv2.hub.rooms.get(code)?.status).toBe('playing');
-    const b = await client(srv2.port, 'Alix', a.id);
+    const b = await client(srv2.port, 'Ambre', a.id);
     b.send({ type: 'resume', code });
     const revue = await b.waitType('view');
     expect(revue.seq).toBeGreaterThanOrEqual(vue2.seq);
@@ -350,7 +350,7 @@ describe('4. « combien peut-on être ? » n’a qu’une seule réponse', () =>
    */
   it('les cartes de couleur seules ouvrent la 9e place, et le serveur la donne vraiment', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, expansion: { ...EXPANSION_NONE, colourCards: true } }, timerMode: 'none' });
     const cree = await a.waitType('room');
     expect(cree.room.maxPlayers).toBe(9);
@@ -367,7 +367,7 @@ describe('4. « combien peut-on être ? » n’a qu’une seule réponse', () =>
 
   it('éteindre les cartes de couleur à neuf est refusé tout de suite, avec la raison — pas au lancement', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     const couleur = { ...DEFAULT_RULES, expansion: { ...EXPANSION_NONE, colourCards: true } };
     a.send({ type: 'createRoom', rules: couleur, timerMode: 'none' });
     await a.waitType('room');
@@ -383,7 +383,7 @@ describe('4. « combien peut-on être ? » n’a qu’une seule réponse', () =>
 
   it('sans les cartes de couleur, la table reste à 8 — la même réponse partout', async () => {
     const srv = await server();
-    const a = await client(srv.port, 'Alix');
+    const a = await client(srv.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, expansion: { ...EXPANSION_NONE, hexer: true, wild15: true } }, timerMode: 'none' });
     const cree = await a.waitType('room');
     expect(cree.room.maxPlayers).toBe(8);
@@ -404,7 +404,7 @@ describe('5. le minuteur d’abandon compte le temps RÉEL, pas le temps de serv
   it("une partie morte depuis plus longtemps que l'abandon se ferme peu après la relance", async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir, { abandonMs: 60_000 });
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 3 }, timerMode: 'none' });
     const code = (await a.waitType('room')).room.code;
     a.send({ type: 'addBot', level: 'easy' });
@@ -433,7 +433,7 @@ describe('5. le minuteur d’abandon compte le temps RÉEL, pas le temps de serv
   it("une partie jouée il y a une seconde garde tout son délai : une relance ne ferme pas les tables vivantes", async () => {
     const dataDir = tmpDataDir();
     const srv1 = await server(dataDir, { abandonMs: 60_000 });
-    const a = await client(srv1.port, 'Alix');
+    const a = await client(srv1.port, 'Ambre');
     a.send({ type: 'createRoom', rules: { ...DEFAULT_RULES, rounds: 3 }, timerMode: 'none' });
     const code = (await a.waitType('room')).room.code;
     a.send({ type: 'addBot', level: 'easy' });

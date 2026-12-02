@@ -146,7 +146,7 @@ async function step(page: Page): Promise<string | null> {
 
 test('mesures 6 et 7 : le gagnant du pli est écrit à l’écran, et on ne saute pas aux scores sans l’avoir lu', async ({ browser }) => {
   test.setTimeout(180_000);
-  const p = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const p = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(p);
   const page = p.page;
   await soloTable(page);
@@ -181,7 +181,7 @@ test('mesures 6 et 7 : le gagnant du pli est écrit à l’écran, et on ne saut
 
 test('le bandeau nomme le gagnant, explique, et se touche pour enchaîner', async ({ browser }) => {
   test.setTimeout(120_000);
-  const p = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const p = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(p);
   const page = p.page;
   await soloTable(page);

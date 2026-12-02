@@ -4,7 +4,7 @@ import { SUIT_NAMES_FR, SUIT_THE_FR, deFr } from '../src/names';
 
 describe('deFr — l’élision', () => {
   it('élide devant une voyelle ou un h muet', () => {
-    for (const n of ['Anne', 'Alix', 'Élise', 'Ines', 'Hugo', 'Olivier', 'Yann', 'ana']) expect(deFr(n)).toBe(`d’${n}`);
+    for (const n of ['Anne', 'Ambre', 'Élise', 'Ines', 'Hugo', 'Olivier', 'Yann', 'ana']) expect(deFr(n)).toBe(`d’${n}`);
   });
   it('garde « de » devant une consonne', () => {
     for (const n of ['Bob', 'Calico Jack', 'Barbe-Noire', 'Vieux Loup']) expect(deFr(n)).toBe(`de ${n}`);

@@ -62,7 +62,7 @@ const transport = (): GameTransport => ({ send: () => {}, onView: () => () => {}
 beforeEach(() => {
   joues.length = 0;
   localStorage.clear();
-  setMyName('Alix');
+  setMyName('Ambre');
   game.lastSolo = null; // la configuration d'une revanche survit au `detach` : elle fausserait le test suivant
   // Feuilles, registre et fanfare vivent hors des instances (ils doivent survivre au démontage d'un écran) :
   // sans ces oublis, un test hériterait du tour, de la manche ou du podium du précédent.
@@ -571,7 +571,7 @@ describe('le registre de manche', () => {
 describe('le classement', () => {
   /** `phase` est celle du MOTEUR (`gameOver`), pas le nom de la route (`over`) : c'est elle que la fanfare lit. */
   function fin(scores: Record<string, number> = { p1: 90, p2: 20 }, phase = 'gameOver') {
-    attach(transport(), 'offline', { names: { p1: 'Alix', p2: 'Barbe' } });
+    attach(transport(), 'offline', { names: { p1: 'Ambre', p2: 'Barbe' } });
     game.view = {
       me: 'p1',
       players: ['p1', 'p2'],
@@ -704,7 +704,7 @@ describe('le salon en ligne — l’invité qui n’a pas la main', () => {
       rules: { ...DEFAULT_RULES } as never,
       timerMode: 'none',
       seats: [
-        { idx: 0, playerId: game.identity.playerId, name: 'Alix', botLevel: null, connected: true },
+        { idx: 0, playerId: game.identity.playerId, name: 'Ambre', botLevel: null, connected: true },
         { idx: 1, playerId: null, name: 'Pirate de bois', botLevel: 'normal', connected: true },
       ],
       ready: [],
@@ -788,7 +788,7 @@ describe('le salon en ligne — les pirates de bois du capitaine', () => {
       rules: { ...DEFAULT_RULES } as never,
       timerMode: 'none',
       seats: [
-        { idx: 0, playerId: game.identity.playerId, name: 'Alix', botLevel: null, connected: true },
+        { idx: 0, playerId: game.identity.playerId, name: 'Ambre', botLevel: null, connected: true },
         { idx: 1, playerId: null, name: 'Pirate de bois', botLevel: 'normal', connected: true },
       ],
       ready: [],

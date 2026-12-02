@@ -9,7 +9,7 @@ import { act, currentView, defaultSoloConfig, detach, game, skipTrickPause, star
 import { createBotRunner } from '../lib/botRunner';
 import { randomChooseAction } from '../lib/randomBot';
 
-const NAMES: Record<PlayerId, string> = { me: 'Alix', p1: 'Barbe-Noire', p2: 'Anne Bonny', p3: 'Calico Jack' };
+const NAMES: Record<PlayerId, string> = { me: 'Ambre', p1: 'Barbe-Noire', p2: 'Anne Bonny', p3: 'Calico Jack' };
 const who = (id: PlayerId) => NAMES[id] ?? id;
 const rec = (patch: Partial<TrickRecord>): TrickRecord => ({ leader: 'p1', plays: [], winner: null, captured: [], kraken: false, whale: false, ...patch }) as TrickRecord;
 const verdictOf = (r: TrickRecord, me: PlayerId = 'me') => trickVerdict(r, who, me, ['me', 'p1', 'p2', 'p3']);
@@ -52,7 +52,7 @@ describe('trickVerdict — le verdict d’un pli, en clair', () => {
     expect(v.card).toMatch(/^avec le Roi des Flibustiers, qui capture un pirate/);
     expect(v.card).toContain('+30');
     // Vu d'un autre siège, la même donne se dit au nom du gagnant.
-    expect(verdictOf(rec({ leader: 'me', winner: 'me', plays: [{ player: 'me', card: { id: 'pirateking', kind: 'pirateking' } }] }), 'p1').headline).toBe('Alix remporte le pli');
+    expect(verdictOf(rec({ leader: 'me', winner: 'me', plays: [{ player: 'me', card: { id: 'pirateking', kind: 'pirateking' } }] }), 'p1').headline).toBe('Ambre remporte le pli');
   });
 
   it('Kraken : personne ne gagne, et l’explication du moteur dit qui aurait gagné et qui mène', () => {

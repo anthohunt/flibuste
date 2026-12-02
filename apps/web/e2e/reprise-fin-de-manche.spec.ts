@@ -29,7 +29,7 @@ test.afterAll(async () => {
 test('reprise d’une partie solo laissée en fin de manche : les deux portes mènent à « Manche suivante »', async ({ browser }) => {
   test.setTimeout(180_000);
   // Bots instantanés : on veut atteindre la fin de manche vite, pas éprouver leur rythme.
-  const me = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [0, 0] } });
+  const me = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [0, 0] } });
   players.push(me);
   const page = me.page;
 

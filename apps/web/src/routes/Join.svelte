@@ -78,7 +78,7 @@
     <span class="title !text-ink-900 text-[clamp(2rem,10vw,3rem)] leading-none tracking-[0.2em]" style="text-shadow: 0 1px 0 rgba(255,250,230,.6)" data-testid="join-code">{clean}</span>
     {#if !asked}
       <label class="hint !not-italic mt-1" for="join-name">Ton nom de pirate</label>
-      <input id="join-name" class="input-parchment text-center text-lg !shadow-none !border-ink-700/40" class:!ring-2={!!nameError} class:!ring-rum-500={!!nameError} type="text" maxlength="20" placeholder="Alix le Joyeux" aria-label="Nom de pirate" aria-invalid={nameError ? 'true' : undefined} aria-describedby={nameError ? 'join-name-error' : undefined} bind:value={name} oninput={() => (nameError = null)} autocomplete="nickname" onkeydown={(e) => e.key === 'Enter' && go()} />
+      <input id="join-name" class="input-parchment text-center text-lg !shadow-none !border-ink-700/40" class:!ring-2={!!nameError} class:!ring-rum-500={!!nameError} type="text" maxlength="20" placeholder="Ambre le Joyeux" aria-label="Nom de pirate" aria-invalid={nameError ? 'true' : undefined} aria-describedby={nameError ? 'join-name-error' : undefined} bind:value={name} oninput={() => (nameError = null)} autocomplete="nickname" onkeydown={(e) => e.key === 'Enter' && go()} />
       {#if nameError}
         <p id="join-name-error" class="rounded-md bg-rum-600/85 px-3 py-1 text-center text-sm font-bold text-parchment shadow" role="alert" data-testid="name-error">{nameError}</p>
       {/if}

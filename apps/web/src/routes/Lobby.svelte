@@ -224,7 +224,7 @@
 
     <div class="panel-parchment flex flex-col items-center gap-2 py-3" data-testid="lobby-name">
       <label class="hint !not-italic" for="lobby-name">Nom de pirate</label>
-      <input id="lobby-name" bind:this={nameInput} class="input-parchment w-56 text-center text-base" class:!ring-2={!!nameError} class:!ring-rum-500={!!nameError} type="text" maxlength="20" placeholder="Alix le Joyeux" aria-label="Nom de pirate" aria-invalid={nameError ? 'true' : undefined} bind:value={name} oninput={() => { nameError = null; commitName(true); }} autocomplete="nickname" onkeydown={(e) => e.key === 'Enter' && closeName()} onblur={() => name.trim().length >= 2 && closeName()} />
+      <input id="lobby-name" bind:this={nameInput} class="input-parchment w-56 text-center text-base" class:!ring-2={!!nameError} class:!ring-rum-500={!!nameError} type="text" maxlength="20" placeholder="Ambre le Joyeux" aria-label="Nom de pirate" aria-invalid={nameError ? 'true' : undefined} bind:value={name} oninput={() => { nameError = null; commitName(true); }} autocomplete="nickname" onkeydown={(e) => e.key === 'Enter' && closeName()} onblur={() => name.trim().length >= 2 && closeName()} />
       {#if nameError}
         <p class="rounded-md bg-rum-600/85 px-3 py-1 text-center text-sm font-bold text-parchment shadow" role="alert" data-testid="name-error">{nameError}</p>
       {/if}

@@ -56,9 +56,9 @@ async function scene(page: Page, pirate: string): Promise<void> {
 const myBadge = (page: Page) => page.locator('[data-seat-of="me"] [data-badge="me"]').first();
 
 test('Rufus le Parieur : la mise annexe se lit sur ma plaque dès qu’elle est posée', async ({ browser }) => {
-  const alix = await newPlayer(browser, ts.base, 'Alix', { testFlag: { botDelay: [FROZEN, FROZEN] }, viewport: { width: 390, height: 844 } });
-  players.push(alix);
-  const page = alix.page;
+  const ambre = await newPlayer(browser, ts.base, 'Ambre', { testFlag: { botDelay: [FROZEN, FROZEN] }, viewport: { width: 390, height: 844 } });
+  players.push(ambre);
+  const page = ambre.page;
   await scene(page, 'pirate-gambler');
 
   // Rien tant que la mise n'est pas choisie : on n'affiche jamais une valeur qu'on n'a pas.
@@ -70,7 +70,7 @@ test('Rufus le Parieur : la mise annexe se lit sur ma plaque dès qu’elle est 
   await expect(chip).toHaveText('R20');
   await expect(chip).toHaveAttribute('data-gambler', '20');
   await expect(chip).toHaveAttribute('aria-label', /Rufus le Parieur : 20 points/);
-  expect(alix.errors).toEqual([]);
+  expect(ambre.errors).toEqual([]);
 });
 
 test('Gaspard l’Ajusteur : le pari ajusté « 1→2 » se lit sur ma plaque, et c’est lui qui décide du verdict', async ({ browser }) => {

@@ -13,7 +13,7 @@ async function capture(page: Page, name: string) {
 test('record solo : fin sans podium, fermeture, consultation et réseau coupé', async ({ browser }) => {
   fs.mkdirSync(out, { recursive: true });
   const srv = await startTestServer();
-  const player = await newPlayer(browser, srv.base, 'Alix', { testFlag: { seed: 'records-playtest', botDelay: [0, 0] } });
+  const player = await newPlayer(browser, srv.base, 'Ambre', { testFlag: { seed: 'records-playtest', botDelay: [0, 0] } });
   try {
     let page = player.page;
     player.ctx.setDefaultTimeout(10000);
@@ -69,7 +69,7 @@ test('record solo : fin sans podium, fermeture, consultation et réseau coupé',
 test('classement affiché depuis une partie humaine serveur, modes séparés et conditions', async ({ browser }) => {
   fs.mkdirSync(out, { recursive: true });
   const srv = await startTestServer({ nextRoundAutoMs: 50 });
-  const a = await new Client(srv.server.port, identity('Alix')).connect();
+  const a = await new Client(srv.server.port, identity('Ambre')).connect();
   const b = await new Client(srv.server.port, identity('Camille')).connect();
   const observer = await newPlayer(browser, srv.base, 'Lecteur');
   try {

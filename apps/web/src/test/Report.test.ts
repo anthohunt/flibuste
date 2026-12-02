@@ -100,7 +100,7 @@ async function ecrireEtEnvoyer(texte: string) {
 
 beforeEach(() => {
   localStorage.clear();
-  setMyName('Alix');
+  setMyName('Ambre');
   resetLive(); // la région live dédoublonne : sans oubli, un test hériterait de l'annonce du précédent
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(reponse(201, { id: 7 })));
 });
@@ -197,7 +197,7 @@ describe('le contexte dit la partie en cours', () => {
 describe('la feuille', () => {
   it('arrive avec le pseudo déjà rempli, un texte vide, et rien à trier', () => {
     render(ReportSheet, { props: { oncancel: () => {} } });
-    expect(screen.getByTestId('report-nom')).toHaveValue('Alix');
+    expect(screen.getByTestId('report-nom')).toHaveValue('Ambre');
     expect(screen.getByTestId('report-texte')).toHaveValue('');
     // Plus de choix « bug » ou « idée » : trier était notre travail, pas celui du joueur.
     expect(screen.queryByTestId('report-genre')).toBeNull();
@@ -217,7 +217,7 @@ describe('la feuille', () => {
     await ecrireEtEnvoyer('  Le pli reste affiché après la manche.  ');
     await waitFor(() => expect(onsent).toHaveBeenCalled());
     const corps = corpsEnvoye();
-    expect(corps.nom).toBe('Alix');
+    expect(corps.nom).toBe('Ambre');
     // Espaces de bord retirés : c'est du texte tapé sur un téléphone.
     expect(corps.texte).toBe('Le pli reste affiché après la manche.');
     expect(corps.genre).toBe('remarque');

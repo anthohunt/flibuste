@@ -38,7 +38,7 @@ const WHALE: Card = { id: 'whale', kind: 'whale' };
 const LOOT: Card = { id: 'loot-1', kind: 'loot' };
 
 const PLAYERS: PlayerId[] = ['me', 'p1', 'p2'];
-const NAMES: Record<PlayerId, string> = { me: 'Alix', p1: 'Barbe-Noire', p2: 'Anne Bonny' };
+const NAMES: Record<PlayerId, string> = { me: 'Ambre', p1: 'Barbe-Noire', p2: 'Anne Bonny' };
 const zero = () => Object.fromEntries(PLAYERS.map((p) => [p, 0])) as Record<PlayerId, number>;
 
 /** Une vue de table ordinaire : trois joueurs, trois cartes en main, c'est à un adversaire de jouer. */

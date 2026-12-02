@@ -55,7 +55,7 @@ function fakeTransport(): GameTransport & { sent: Action[] } {
 }
 
 function names(v: PlayerView): Record<PlayerId, string> {
-  return Object.fromEntries(v.players.map((p, i) => [p, i === 0 ? 'Alix' : `Pirate ${i}`]));
+  return Object.fromEntries(v.players.map((p, i) => [p, i === 0 ? 'Ambre' : `Pirate ${i}`]));
 }
 
 describe('Table — table ronde', () => {
