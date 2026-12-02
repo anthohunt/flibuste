@@ -1,4 +1,4 @@
-// Bouton « Trier » (#3 Alix, #18 Camille) : la main se range par couleur puis valeur, de façon stable.
+// Bouton « Trier » (demandé en test) : la main se range par couleur puis valeur, de façon stable.
 import { describe, expect, it } from 'vitest';
 import type { Card } from '../lib/types';
 import { sortedHandIds } from '../lib/handSort';

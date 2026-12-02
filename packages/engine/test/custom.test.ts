@@ -394,7 +394,7 @@ describe('the pass phase', () => {
   });
 });
 
-// Règle maison du 2026-09-09 (Alix) : « la Tempête ne peut jamais être la dernière carte jouée ».
+// Règle maison du 2026-09-09 : « la Tempête ne peut jamais être la dernière carte jouée ».
 describe('the storm is never the last card played', () => {
   const rules: Rules = { ...DEFAULT_RULES, custom: CUSTOM_ALL };
 

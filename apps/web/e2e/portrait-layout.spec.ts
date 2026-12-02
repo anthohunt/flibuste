@@ -16,7 +16,7 @@ async function screenshot(page: Page, name: string) {
   await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: true });
 }
 
-/** Dix cartes par joueur, sept déjà posées : même charge que la photo signalée par Alix. */
+/** Dix cartes par joueur, sept déjà posées : même charge que la photo signalée en test. */
 async function fullTable(page: Page, phase: 'bidding' | 'playing' = 'playing') {
   const players = ['me', ...Array.from({ length: 7 }, (_, i) => `bot:${i + 1}`)];
   const rules = { ...DEFAULT_RULES, expansion: { ...EXPANSION_ALL }, pirateAbilities: false, rounds: 10, deals: Array(10).fill(10) };

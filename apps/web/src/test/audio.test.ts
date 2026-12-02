@@ -170,7 +170,7 @@ describe('manifeste du son', () => {
   // Le budget d'octets du premier geste : c'est ce chiffre qui protège le premier rendu (PERF-01/02/04/20).
   //
   // Il se mesure dans LES DEUX formats, et c'est tout le sujet : ne le mesurer qu'en Opus, c'est le mesurer
-  // sur un navigateur qu'Alix n'utilise pas. `ext()` sert du m4a à Safari iOS — son appareil — et l'AAC
+  // sur un navigateur que les testeurs n'utilisent pas. `ext()` sert du m4a à Safari iOS — son appareil — et l'AAC
   // coûte 30 % de plus à qualité égale (78 093 o contre 101 268). Le plafond des 80 Kio du design vaut donc
   // pour l'Opus ; l'AAC a le sien, écrit ici, sans quoi il pourrait dériver sans que rien ne bronche.
   it('garde le préchargement sous 80 Kio en Opus et 100 en AAC, et le fait suivre la fréquence', () => {
@@ -491,7 +491,7 @@ describe('musique', () => {
   it('le premier geste allume le lit des MENUS, pas celui de la table', async () => {
     const a = await moteur();
     a.debloquer();
-    // Les menus étaient muets ; Alix les veut habités. `debloquer` monte donc sa piste au premier geste —
+    // Les menus étaient muets ; on les veut habités. `debloquer` monte donc sa piste au premier geste —
     // le seul instant qu'un navigateur mobile autorise — et c'est bien la piste des MENUS, pas la taverne.
     expect(a.music.lieu).toBe('menus');
     expect(a.music.joue).toBe(true);
@@ -654,7 +654,7 @@ describe('le lit des menus ne se recharge pas sans raison', () => {
     a.debloquer();
     const c = contexte();
     const avant = c.medias.length;
-    // Le bug qu'Alix a entendu : l'effet de la table suivait la VUE, remplacée à chaque carte jouée, donc
+    // Le bug entendu en test : l'effet de la table suivait la VUE, remplacée à chaque carte jouée, donc
     // il se démontait et se remontait des dizaines de fois par manche — et la musique repartait de zéro à
     // chaque fois. Le moteur doit être insensible à ce genre d'appel répété.
     for (let i = 0; i < 20; i++) a.music.start('menus');

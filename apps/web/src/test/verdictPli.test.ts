@@ -329,7 +329,7 @@ describe('la pause de fin de pli — le verdict a le temps d’être lu', () => 
   });
 });
 
-describe('le bilan de fin de manche attend le joueur (rapport #9 d’Alix)', () => {
+describe('le bilan de fin de manche attend le joueur (retour de test)', () => {
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
   const fast = () => ({ botDelay: [0, 0] as [number, number], runner: createBotRunner({ worker: false }), persist: false });
   afterEach(() => {

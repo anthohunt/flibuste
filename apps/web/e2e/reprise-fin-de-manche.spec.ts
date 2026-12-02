@@ -43,7 +43,7 @@ test('reprise d’une partie solo laissée en fin de manche : les deux portes m�
   await expect(page.getByTestId('score-round')).toHaveText(/^Manche 1/);
 
   // PORTE 1 — l'accueil. `goto` est un vrai rechargement : l'onglet meurt, la sauvegarde reste. C'est le geste
-  // d'Alix (« je suis revenu sur une partie en cours »), et il court-circuite la feuille « Quitter la table ? ».
+  // d'un testeur (« je suis revenu sur une partie en cours »), et il court-circuite la feuille « Quitter la table ? ».
   await page.goto(`${ts.base}/`);
   await expect(page.getByTestId('home')).toBeVisible();
   await expect(page.getByTestId('resume-solo')).toContainText(/Reprendre le solo · manche 1/);

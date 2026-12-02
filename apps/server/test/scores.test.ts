@@ -364,7 +364,7 @@ describe('le classement se calcule en SQL', () => {
   });
 
   it('remplace l’index d’une base DÉJÀ EN SERVICE, et déclasse ses parties contre des bots', () => {
-    // Le cas qui n'arrive qu'une fois, et qu'on ne peut pas rejouer : la base d'Alix tourne déjà, avec
+    // Le cas qui n'arrive qu'une fois, et qu'on ne peut pas rejouer : la base de production tourne déjà, avec
     // l'ancien index (`bot = 0`, sans `code`) et des parties contre des bots au tableau. `CREATE INDEX IF
     // NOT EXISTS` garderait SILENCIEUSEMENT l'ancienne définition sous le même nom — la requête, elle,
     // rouvrirait la table à chaque affichage, et les parties contre des bots resteraient classées.

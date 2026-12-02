@@ -196,7 +196,7 @@ const essais = new Map<string, string>();
 
 /**
  * Variante effective d'un slot. Contrairement aux illustrations (`#/art`, réservé au dev), l'essayage du son
- * vaut AUSSI en production : Alix essaie les sons sur son téléphone, sur l'app déployée.
+ * vaut AUSSI en production : on essaie les sons sur son téléphone, sur l'app déployée.
  */
 function choixDe(slot: SlotId): string {
   const e = SFX[slot];

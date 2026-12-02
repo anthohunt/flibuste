@@ -114,7 +114,7 @@ export const timing = {
   /**
    * LE DERNIER PLI D'UNE MANCHE N'A PLUS DE MINUTEUR EN SOLO — il attend le joueur.
    *
-   * Alix, rapport #9 : « à la fin de chaque manche, le message qui annonce le bilan du tour passe trop
+   * Retour de test : « à la fin de chaque manche, le message qui annonce le bilan du tour passe trop
    * vite. Il faudrait le laisser plus longtemps par défaut, et laisser la possibilité au joueur de lui-même
    * fermer la fenêtre. » C'est le verdict le plus chargé de la manche — le pli qui décide si le pari est tenu,
    * avec ses bonus — et c'était celui qu'on avait le moins le temps de lire, parce que l'écran des scores

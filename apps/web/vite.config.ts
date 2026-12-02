@@ -113,7 +113,7 @@ export default defineConfig({
               // en ligne : il est haché et `immutable`, on le laisse au réseau plutôt que de le faire payer à tous.
               // Le morceau de la page d'essayage des sons (`#/son` → assets/Son-*.js et .css, 8,90 Kio mesurés sur
               // `dist`, 2 entrées de précache) suit la même règle, et de plus loin encore : `#/son` marche en
-              // production par contrat — c'est là qu'Alix essaie les variantes sur son téléphone — mais il
+              // production par contrat — c'est là qu'on essaie les variantes sur son téléphone — mais il
               // s'ouvre bien plus rarement que « Partager », et il ne fait partie d'aucune partie. Contrepartie
               // assumée : sa PREMIÈRE ouverture demande le réseau (aucune route d'exécution ne couvre `/assets/`,
               // cf src/sw.ts) — il descend ensuite du cache HTTP comme le reste du bundle haché.

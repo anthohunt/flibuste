@@ -1,4 +1,4 @@
-// `POST /api/report` — le seul canal par lequel un joueur parle à Alix.
+// `POST /api/report` — le seul canal par lequel un joueur parle à l'opérateur du jeu.
 //
 // Ce qui est vérifié ici tient en trois idées :
 //  1. Le `contexte` traverse le serveur SANS ÊTRE INTERPRÉTÉ. C'est la promesse qui permettra d'y mettre
@@ -299,7 +299,7 @@ describe('lecture des rapports', () => {
 describe('lecture au terminal (tools/reports.mjs)', () => {
   it('n’exécute pas les échappements qu’un rapport peut contenir', () => {
     // Le serveur stocke `contexte` TEL QUEL — clés comprises — et c'est délibéré : il ne l'interprète pas.
-    // Le terminal d'Alix, lui, exécute ce qu'on lui écrit : sans nettoyage au RENDU, une ligne de `curl`
+    // Le terminal de l'opérateur, lui, exécute ce qu'on lui écrit : sans nettoyage au RENDU, une ligne de `curl`
     // efface l'écran, réécrit le titre de la fenêtre, ou rend un rapport invisible au-dessus des autres.
     const dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'flibuste-outil-'));
     dirs.push(dossier);
@@ -336,7 +336,7 @@ describe('lecture au terminal (tools/reports.mjs)', () => {
 
 describe('migration d’une base déjà en service', () => {
   it('ajoute les deux tables sans rien perdre de ce qui existait', () => {
-    // Le jeu est EN LIGNE : la base d'Alix contient déjà des joueurs, des salles et des parties. Les deux
+    // Le jeu est EN LIGNE : la base de production contient déjà des joueurs, des salles et des parties. Les deux
     // tables neuves doivent y apparaître au premier démarrage, sans qu'aucune ligne ne bouge — et le cas
     // vraiment risqué est celui d'une base ANCIENNE, d'avant `rooms.updated` et `seats.auto`, où plusieurs
     // migrations doivent s'enchaîner dans le bon ordre.

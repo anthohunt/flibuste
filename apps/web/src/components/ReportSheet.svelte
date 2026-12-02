@@ -40,7 +40,7 @@
   let boutonEnvoi = $state<HTMLButtonElement | null>(null);
 
   /**
-   * LA CAPTURE D'ÉCRAN. Demande d'Alix : « faut pouvoir ajouter une image, notamment un screenshot pour
+   * LA CAPTURE D'ÉCRAN. Demande d'un testeur : « faut pouvoir ajouter une image, notamment un screenshot pour
    * décrire le comportement anormal ». C'est le seul moyen, pour quelqu'un qui n'écrit pas de code, de montrer
    * un affichage cassé — trois mots et une image valent mieux que dix lignes de description approximative.
    *
@@ -157,7 +157,7 @@
 
   <!-- LA CAPTURE : un champ de fichier natif, habillé. Natif parce que c'est lui, et lui seul, qui ouvre
        l'appareil photo et la galerie sur un téléphone — `capture` n'est PAS posé à dessein : forcer l'appareil
-       photo empêcherait de joindre une capture d'écran, qui est justement le cas qu'Alix a demandé. -->
+       photo empêcherait de joindre une capture d'écran, qui est justement le cas demandé. -->
   <div class="flex flex-col gap-1">
     <span class="hint !not-italic !text-[0.75rem]">Une capture d’écran (facultatif)</span>
     <input

@@ -4,7 +4,7 @@
 // Ces deux tests séparent DEUX choses qu'on confond facilement : ce que le disque garde, et l'écran sur lequel
 // la reprise nous dépose. Le premier interroge la sauvegarde elle-même (le journal d'actions de
 // `offline.ts`, relu par `replay`) — il doit passer : le solo se rejoue, la phase `roundEnd` revient entière.
-// Le second refait le GESTE d'Alix — le bouton « Reprendre le solo » de l'accueil — et exige qu'on puisse
+// Le second refait le GESTE du testeur — le bouton « Reprendre le solo » de l'accueil — et exige qu'on puisse
 // encore atteindre la manche suivante.
 //
 // Pourquoi la fin de manche et pas un autre instant : à `roundEnd`, la partie hors-ligne ne bouge plus toute

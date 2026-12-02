@@ -94,7 +94,7 @@ describe('après une Dernière salve, le sceau nomme la vraie capture', () => {
 });
 
 describe('un bonus NET nul montre quand même ce qui s’est annulé', () => {
-  // Le défaut rapporté par Alix sous « les points bonus ne sont pas comptés ». Les 7 de l'extension coûtent
+  // Le défaut rapporté en test sous « les points bonus ne sont pas comptés ». Les 7 de l'extension coûtent
   // 5 points chacun : un 14 de couleur (+10) et deux 7 additionnels (−10) donnent un bonus net de ZÉRO, et
   // l'écran n'affichait alors aucun sceau. Le 14 avait bien compté — rien ne le disait.
   const pli = (cartes: { id: string; kind: string; rank?: number; suit?: string; expansion?: boolean }[]) =>
