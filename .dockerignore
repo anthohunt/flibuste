@@ -1,0 +1,16 @@
+.git
+.github
+.claude
+**/node_modules
+**/dist
+data
+.env
+*.log
+*.db
+*.db-*
+vapid.json
+docs
+tools/nn/modeles
+tools/nn/donnees
+apps/web/test-results
+apps/web/playwright-report
