@@ -1,4 +1,4 @@
-// Vague 3.A — présence et honnêteté de la table (FONC-01, UX-02), côté serveur.
+// Présence et honnêteté de la table, côté serveur.
 //
 //  1. Le recul des `joinRoom` ratés est PAR IDENTITÉ. À l'évaluation, un contexte navigateur neuf était refusé
 //     pendant 176 s d'affilée derrière une IP déjà punie par d'autres clients : le scénario « quatre amis sur
@@ -62,7 +62,7 @@ const codeNo = (n: number): string => {
   return s;
 };
 
-describe('UX-02 — le recul des `joinRoom` ratés est par identité, pas par IP', () => {
+describe('le recul des `joinRoom` ratés est par identité, pas par IP', () => {
   it('quatre amis derrière la même IP : la faute de l’un ne bloque pas les autres', () => {
     const rl = limiter();
     const t0 = 1_000_000;
@@ -147,7 +147,7 @@ describe('UX-02 — le recul des `joinRoom` ratés est par identité, pas par IP
   });
 });
 
-describe('FONC-01 — « Prêt » reprend le siège, le compteur et la règle d’accord parlent des mêmes joueurs', () => {
+describe('« Prêt » reprend le siège, le compteur et la règle d’accord parlent des mêmes joueurs', () => {
   it('un siège joué par le serveur qui touche « Prêt » sort d’auto ; un siège absent n’est plus attendu', async () => {
     const srv = await server({ timer30sMs: 400, nextRoundAutoMs: 600_000 });
     const rules = { kraken: false, whale: false, loot: false, pirateAbilities: false, rounds: 2, deals: [1, 2] } as never;

@@ -1,4 +1,4 @@
-// Vague 4 (re-audit 2026-09-05, #1 #2 #4 #5 #3 #15) : remplacement démocratique, hôte réattribué à
+// Sièges et hôte : remplacement démocratique, hôte réattribué à
 // `replaceAfterMs` et transmis dès qu'il quitte, `removed`, noms uniques, ping/pong, second onglet.
 
 import { afterEach, describe, expect, it } from 'vitest';

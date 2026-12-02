@@ -1,4 +1,4 @@
-// Vague 6 (design v6 §1) : profils de bots — validation stricte, `ruthless`, `setBot`, persistance et
+// Profils de bots — validation stricte, `ruthless`, `setBot`, persistance et
 // recovery du profil, délai de réaction par siège, partie complète avec un bot Impitoyable et un bot perso.
 
 import { afterEach, describe, expect, it } from 'vitest';
