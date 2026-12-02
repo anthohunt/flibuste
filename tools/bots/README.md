@@ -2,7 +2,8 @@
 
 Fait jouer les bots contre eux-mêmes pour **mesurer** un jeu de poids : est-il plus fort que celui
 d'aujourd'hui, fait-il encore des coups bêtes, les niveaux restent-ils ordonnés, les curseurs
-répondent-ils encore. Aucun entraînement ici : l'arène ne fait que juger.
+répondent-ils encore. L'arène ne fait que juger ; l'entraînement des poids par auto-jeu est dans
+`train.mjs` (même dossier), qui s'appuie sur l'arène pour ses duels.
 
 ## Construire
 
@@ -25,21 +26,22 @@ const { DEFAULT_WEIGHTS, WEIGHT_BOUNDS, weightsOf } = await import('./tools/bots
 
 ## Commandes
 
+Depuis le dossier `tools/bots` (`cd tools/bots`), les chemins de poids étant relatifs à ce dossier.
 Toutes écrivent **du JSON sur stdout** et un résumé lisible sur stderr, et acceptent `--workers N`
 (défaut : `os.cpus().length − 2`).
 
 ```bash
-node tools/bots/dist/arena.mjs duel    --a weights/champion.json --b default --games 60 --seed essai
-node tools/bots/dist/arena.mjs stupid  --weights weights/champion.json --decisions 1000 --seed essai
-node tools/bots/dist/arena.mjs ladder  --weights weights/champion.json --games 40 --seed essai
-node tools/bots/dist/arena.mjs sliders --weights weights/champion.json --games 40 --seed essai
+node dist/arena.mjs duel    --a weights/champion.json --b default --games 60 --seed essai
+node dist/arena.mjs stupid  --weights weights/champion.json --decisions 1000 --seed essai
+node dist/arena.mjs ladder  --weights weights/champion.json --games 40 --seed essai
+node dist/arena.mjs sliders --weights weights/champion.json --games 40 --seed essai
 ```
 
 Trois valeurs possibles à la place d'un chemin :
 
 - `default` (ou `none`) — `DEFAULT_WEIGHTS` du paquet, c'est-à-dire **les poids entraînés** (le bot
   déployé), avec le garde-fou anti-coups-bêtes ;
-- `legacy` — le bot d'avant la mission : `LEGACY_WEIGHTS` (les constantes réglées à la main) **et**
+- `legacy` — le bot d'avant l'entraînement : `LEGACY_WEIGHTS` (les constantes réglées à la main) **et**
   garde-fou coupé. C'est la référence du juge, celle qu'un champion doit battre ;
 - un fichier JSON de poids **partiels** : les clés absentes prennent la valeur de `DEFAULT_WEIGHTS`,
   une clé inconnue de `WEIGHT_BOUNDS` est ignorée avec un avertissement. Voir `weights/example.json`.
@@ -153,7 +155,7 @@ Sur 32 cœurs, 30 workers, `--samples 16`, profil impitoyable, 10 manches :
 |---|---|
 | calcul par partie | ~20 s |
 | `duel --games 40` | 33 s |
-| `duel --games 60` | 50 s (42 s sur 22 workers, l'equivalent d'une machine a 24 coeurs) |
+| `duel --games 60` | 50 s (42 s sur 22 workers, l'équivalent d'une machine à 24 cœurs) |
 | `duel --games 200` (le juge) | 1 min 47 |
 | `stupid --decisions 1000` (7 parties utiles) | 12 s |
 | `ladder --games 40` / `sliders --games 40` (6 manches) | 13 s / 14 s |

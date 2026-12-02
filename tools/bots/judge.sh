@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Le juge : quatre epreuves, un verdict. exit 0 si tout passe, 1 sinon.
+# Le juge : quatre épreuves, un verdict. exit 0 si tout passe, 1 sinon.
 #
 #   bash tools/bots/judge.sh
 #
-# Variables acceptees : CHAMP (poids juges, defaut weights/champion.json), BASE (legacy), GAMES (200),
-# DECISIONS (1000), LADDER_GAMES (80), SLIDER_GAMES (120 : a 40 l'ecart de malice est dans le bruit),
+# Variables acceptées : CHAMP (poids jugés, défaut weights/champion.json), BASE (legacy), GAMES (200),
+# DECISIONS (1000), LADDER_GAMES (80), SLIDER_GAMES (120 : à 40 l'écart de malice est dans le bruit),
 # SEED (judge-AAAAMMJJ), WORKERS, OUT.
 
 set -uo pipefail
