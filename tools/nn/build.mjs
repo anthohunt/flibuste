@@ -2,24 +2,13 @@
 // paquets du monorepo par les liens pnpm).
 //
 //   node tools/nn/build.mjs
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
+import { build } from 'esbuild';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 import { existsSync } from 'node:fs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const root = resolve(here, '../..');
 
-async function loadEsbuild() {
-  try {
-    return await import('esbuild');
-  } catch {
-    const hoisted = join(root, 'node_modules/.pnpm/node_modules/esbuild/lib/main.js');
-    if (!existsSync(hoisted)) throw new Error(`esbuild introuvable (ni resolu, ni dans ${hoisted})`);
-    return await import(pathToFileURL(hoisted).href);
-  }
-}
-const esbuild = await loadEsbuild();
-const build = esbuild.build ?? esbuild.default?.build;
 
 const out = await build({
   bundle: true,

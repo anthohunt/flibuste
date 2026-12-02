@@ -10,5 +10,8 @@
   "dependencies": {
     "@flibuste/bots": "workspace:*",
     "@flibuste/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
