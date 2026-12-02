@@ -69,7 +69,7 @@ au gagnant ») :
   couleur +10, 8 d'extension +5), alors qu'une carte légale ne gagnait pas non plus et n'offrait rien ;
 - `uselessTake` — le pari est déjà tenu (plis ≥ pari effectif, Gaspard compris), ce n'est pas le
   dernier pli, la carte prend le pli, alors qu'une carte légale ne le prenait pas ;
-- `skUnderMermaid` — le Roi des Flibustiers est posé alors qu'une sirène est déjà sur le pli.
+- `kingUnderMermaid` — le Roi des Flibustiers est posé alors qu'une sirène est déjà sur le pli.
 
 `byKindLeading` compte ceux commis **en ouvrant le pli**, où « gagner le pli en l'état » est vrai de
 presque toute carte : le reproche y est plus discutable qu'au milieu d'un pli (à la ligne de base :
@@ -97,7 +97,7 @@ communes, chaque donne rejouée en inversant les sièges `ABAB` / `BABA`. Il con
 bruts et contrôle la légalité de toutes les actions via `core.playGame`. Le plafond est celui du
 bot courant, le budget de temps est désactivé, les poids sont `DEFAULT_WEIGHTS`, sans réseau.
 Le JSON est actualisé après chaque partie. Les règles proviennent directement de `applyPreset`
-dans l'application ; `--rules full` teste les extensions 2025. Pour confirmer un écart sur des
+dans l'application ; `--rules full` teste le jeu complet avec les cartes d'extension. Pour confirmer un écart sur des
 graines neuves sans rejouer tous les niveaux : `--pair hard-ruthless --start 40 --seeds 40`.
 `--profiles overrides.json` accepte des ajustements partiels par niveau, reportés en entier
 dans le résultat ; `--resume checkpoint.json` reprend les lignes déjà finies si la politique

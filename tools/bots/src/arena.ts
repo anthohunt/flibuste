@@ -279,10 +279,10 @@ async function cmdStupid(args: Args): Promise<void> {
     gamesUsed++;
   }
 
-  const byKind: Record<StupidKind, number> = { gift: 0, uselessTake: 0, skUnderMermaid: 0 };
+  const byKind: Record<StupidKind, number> = { gift: 0, uselessTake: 0, kingUnderMermaid: 0 };
   // Ceux commis en OUVRANT le pli : « gagner le pli en l'état » y est vrai de presque toute carte,
   // le reproche y est donc plus discutable qu'au milieu d'un pli. Compté à part pour qu'on le voie.
-  const byKindLeading: Record<StupidKind, number> = { gift: 0, uselessTake: 0, skUnderMermaid: 0 };
+  const byKindLeading: Record<StupidKind, number> = { gift: 0, uselessTake: 0, kingUnderMermaid: 0 };
   for (const k of kept)
     for (const kind of k.case.kinds) {
       byKind[kind]++;
@@ -315,7 +315,7 @@ async function cmdStupid(args: Args): Promise<void> {
     },
     [
       `coups betes de ${W.label} — ${seen} decisions de pose examinees sur ${poses} poses (${gamesUsed} parties), profil ${profileLabel}`,
-      `  total ${kept.length} : cadeau ${byKind.gift}, prise inutile ${byKind.uselessTake}, Roi des Flibustiers sous sirene ${byKind.skUnderMermaid}`,
+      `  total ${kept.length} : cadeau ${byKind.gift}, prise inutile ${byKind.uselessTake}, Roi des Flibustiers sous sirene ${byKind.kingUnderMermaid}`,
       `  dont en ouverture de pli : cadeau ${byKindLeading.gift}, prise inutile ${byKindLeading.uselessTake}`,
       `  ${(ms / 1000).toFixed(1)} s`,
     ],

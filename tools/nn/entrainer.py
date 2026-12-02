@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Entraîne les deux réseaux de Roi des Flibustiers sur les données d'auto-jeu.
+"""Entraîne les deux réseaux de Flibuste (pari et coup) sur les données d'auto-jeu.
 
     python tools/nn/entrainer.py --donnees tools/nn/donnees --sortie tools/nn/modeles
 
