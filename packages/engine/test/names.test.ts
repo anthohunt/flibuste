@@ -18,7 +18,7 @@ describe('SUIT_THE_FR — le nom avec son article', () => {
   it('porte le bon genre et garde la majuscule du nom propre', () => {
     expect(SUIT_THE_FR.map).toBe('le Compas');
     expect(SUIT_THE_FR.chest).toBe('le Doublon');
-    expect(SUIT_THE_FR.parrot).toBe('le Albatros');
+    expect(SUIT_THE_FR.parrot).toBe('l’Albatros');
     expect(SUIT_THE_FR.roger).toBe('le Pavillon');
   });
   it('contient exactement le nom de `SUIT_NAMES_FR`', () => {

@@ -17,9 +17,9 @@ export const TUTORIAL: readonly TutorialLesson[] = [
     script: { bids: { anne: 0, bob: 0 }, plays: { anne: ['parrot-2'], bob: ['chest-3'] } },
     mine: [{ bid: 1 }, { card: 'roger-13' }], expected: { score: { me: 20, anne: 10, bob: 10 } },
   } },
-  from('parrot-follow-suit', 'Joue le 13 Albatros pour suivre la couleur.', 'Il faut suivre le Albatros demandé lorsque tu en as. Les cartes spéciales feront exception, dans les prochaines étapes.'),
+  from('parrot-follow-suit', 'Joue le 13 Albatros pour suivre la couleur.', 'Il faut suivre l’Albatros demandé lorsque tu en as. Les cartes spéciales feront exception, dans les prochaines étapes.'),
   from('chest-other-colour-never-wins', 'Suis le Doublon et gagne avec le 10.', 'Le 14 Albatros est plus grand, mais il n’appartient pas à la couleur demandée.'),
-  from('roger-trumps', 'Coupe avec le 2 Pavillon.', 'Tu n’as pas de Albatros : tu peux jouer le noir, qui bat tous les numéros des trois autres couleurs.'),
+  from('roger-trumps', 'Coupe avec le 2 Pavillon.', 'Tu n’as pas d’Albatros : tu peux jouer le noir, qui bat tous les numéros des trois autres couleurs.'),
   from('escape-dodge', 'Joue la Fuite pour éviter ce pli.', 'Le 13 Doublon te ferait gagner ce pli. La Fuite peut se jouer même si tu as la couleur demandée.'),
   { goal: 'Joue le pirate pour battre l’atout.', retry: 'Un pirate bat tous les numéros, y compris les atouts noirs.', situation: {
     id: 'tutorial-pirate', card: 'helm', title: 'Le pirate bat les numéros', format: 'trick',
