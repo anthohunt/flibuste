@@ -4,7 +4,8 @@
 
 Texte écrit pour ce projet (licence CC BY 4.0). Flibuste est un jeu de **plis à annonces** : chaque manche,
 on annonce combien de plis on va remporter, puis on joue pour atteindre exactement ce nombre. Cette mécanique
-appartient à une famille de jeux connue ; les cartes, les noms et les textes ci-dessous sont propres à Flibuste.
+appartient à une famille de jeux connue, dont Flibuste reprend les règles courantes ; les textes ci-dessous sont
+propres à ce projet.
 Le moteur (`packages/engine`) fait foi : chaque cas décrit ici est un test de `packages/engine/situations/`.
 
 ## Mise en place
