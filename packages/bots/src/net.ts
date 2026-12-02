@@ -1,9 +1,9 @@
-// Le reseau appris, cote jeu : il lit ses poids et choisit un coup. Aucune dependance, aucun
+// Le réseau appris, côté jeu : il lit ses poids et choisit un coup. Aucune dépendance, aucun
 // calcul matriciel exotique — trois couches et deux sorties, c'est assez petit pour tourner dans
 // un navigateur sans qu'on le sente.
 //
-// Le format des poids est celui qu'ecrit `exporter.py` : un entete JSON, puis les tableaux en
-// demi-precision, dans l'ordre annonce. Les poids sont ranges par LIGNE de sortie (comme PyTorch).
+// Le format des poids est celui qu'écrit le script d'export (pas dans ce dépôt) : un en-tête JSON, puis
+// les tableaux en demi-précision, dans l'ordre annoncé. Les poids sont ranges par LIGNE de sortie (comme PyTorch).
 
 import type { Action, PlayerView } from '@flibuste/engine';
 import { CARD_INDEX, N_ACTIONS, N_CARDS, N_FEATURES, N_PLACES, actionIndex, encodeView } from './encode';
@@ -68,7 +68,7 @@ interface Entete {
   tenseurs: { nom: string; forme: number[] }[];
 }
 
-/** Lit un fichier de poids (`reseau.bin`). Verifie que l'encodage attendu est bien celui du jeu. */
+/** Lit un fichier de poids (`reseau.bin`). Vérifie que l'encodage attendu est bien celui du jeu. */
 export function loadNetwork(buffer: ArrayBuffer): Network {
   const vue = new DataView(buffer);
   const tailleEntete = vue.getUint32(0, true);

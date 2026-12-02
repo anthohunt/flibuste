@@ -1,0 +1,3 @@
+# Training only (tools/nn/entrainer.py). The game itself needs no Python.
+numpy>=1.24
+torch>=2.1
